@@ -1,7 +1,7 @@
 // RUSHIT Service Worker: speichert nur die App selbst (für schnelles Starten).
 // Musik/Hörproben von Apple werden NIE gespeichert, sondern immer live gestreamt.
-const CACHE = 'rushit-v38';
-const SHELL = ['./', 'index.html', 'css/style.css', 'js/songs.js', 'js/i18n.js', 'js/colors.js', 'js/chochloma.js', 'js/music.js', 'js/config.js', 'js/fx.js', 'js/disco.js', 'js/years.js', 'js/store.js', 'js/app.js', 'js/plop.js',
+const CACHE = 'rushit-v40';
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/songs.js', 'js/i18n.js', 'js/colors.js', 'js/chochloma.js', 'js/music.js', 'js/config.js', 'js/fx.js', 'js/disco.js', 'js/years.js', 'js/store.js', 'js/decks.js', 'js/app.js', 'js/plop.js',
   'logo.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });

@@ -492,3 +492,51 @@ body.reduced .how-eq i:nth-child(odd) { transform: scaleY(.55); }
 .pr-state { font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #333; color: #ccc; white-space: nowrap; }
 .pr-state.on { background: #7ed957; color: #111; }
 .pr-row p { font-size: .8rem; font-weight: 500; line-height: 1.35; opacity: .8; }
+
+/* ===== Eigene Decks (Premium): Reiter "Deck" und Editor – nur Karten, keine Musik ===== */
+.yr-deck-note { margin: 10px 0 0; font-size: .8rem; color: #ffe08a; }
+.deck-box { width: min(88vw, 400px); background: rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.18); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; }
+.deck-box > p:first-child { margin: 0; font-weight: 800; font-size: .95rem; }
+.deck-box .ls-hint { margin: 0; }
+.deck-list { display: flex; flex-direction: column; gap: 8px; max-height: 38dvh; overflow-y: auto; padding: 2px; }
+.deck-row { display: flex; gap: 6px; align-items: stretch; }
+.deck-pick { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); color: inherit; font: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.deck-pick b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deck-pick small { opacity: .7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.deck-row.on .deck-pick { border-color: #ffb12b; background: rgba(255,177,43,.16); box-shadow: 0 0 14px rgba(255,177,43,.35); }
+.deck-row.locked .deck-pick { opacity: .45; cursor: not-allowed; }
+.deck-icon { width: 44px; border-radius: 14px; border: 2px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); color: inherit; font-size: 1.05rem; cursor: pointer; }
+
+#deckModal { z-index: 45; }
+.deck-editor > * { align-self: stretch; min-width: 0; }
+.deck-editor { align-items: stretch; width: min(94vw, 460px); max-height: 92dvh; display: flex; flex-direction: column; gap: 10px; padding: 18px 14px; }
+.deck-input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,.18); background: rgba(0,0,0,.45); color: #fff; font: inherit; font-size: 16px; }
+.deck-input:focus { outline: none; border-color: #ffb12b; }
+.deck-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; scrollbar-width: none; }
+.deck-chips button { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 2px solid rgba(255,255,255,.18); background: transparent; color: inherit; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; opacity: .75; }
+.deck-chips button.on { opacity: 1; border-color: #ffb12b; background: rgba(255,177,43,.18); }
+.deck-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.deck-tools .btn-small { padding: 7px 12px; font-size: .8rem; }
+.deck-tools span { margin-left: auto; font-weight: 800; color: #ffe08a; font-variant-numeric: tabular-nums; }
+.deck-cards { list-style: none; margin: 0; padding: 2px; overflow-y: auto; flex: 1; min-height: 120px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.deck-card { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; border: 2px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.deck-card.on { border-color: #ffb12b; background: rgba(255,177,43,.12); }
+.dc-year { flex-shrink: 0; width: 52px; height: 52px; border-radius: 9px; display: grid; place-items: center; font-weight: 900; font-size: .95rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.dc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dc-text b, .dc-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-text small { opacity: .7; }
+.dc-check { flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; border: 2px solid rgba(255,255,255,.35); display: grid; place-items: center; font-weight: 900; color: #1a1000; }
+.deck-card.on .dc-check { background: #ffb12b; border-color: #ffb12b; }
+.dc-empty { opacity: .7; text-align: center; padding: 20px; }
+.deck-min { color: #ff7a8a; opacity: 1 !important; min-height: 1em; }
+.deck-actions { display: flex; gap: 10px; justify-content: center; }
+.deck-actions .btn { flex: 1; }
+.deck-actions .btn:disabled { opacity: .4; }
+/* Hauptmenü: Decks + Einstellungen nebeneinander; Jahresregler ausgegraut, wenn ein Deck aktiv ist */
+.start-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.year-box.off .yr-slider, .year-box.off .yr-values, .year-box.off .yr-count { opacity: .35; filter: grayscale(1); pointer-events: none; }
+#deckPick .deck-list { max-height: 30dvh; margin-top: 10px; }
+#decksModal .deck-box, #decksModal .modal-box { max-height: 90dvh; }
+#decksModal .deck-list { max-height: 46dvh; }
+#decksModal .modal-box > p:not(.ls-hint) { font-size: .95rem; font-weight: 700; }
+#decksModal .modal-box p.ls-hint { font-size: .8rem; font-weight: 400; opacity: .8; }

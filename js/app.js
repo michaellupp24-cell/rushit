@@ -294,9 +294,12 @@
 
   // ---------- Neues Spiel ----------
   function newGame() {
-    deck = shuffle(window.YearFilter.filter(songList())); idx = 0; current = null; turn = 0; chosenSlot = null;
-    // Jeder bekommt ein zufälliges Startjahr zwischen 1970 und heute – bei Jahresfilter aus dem gewählten Zeitraum
-    const { from, to } = window.YearFilter.range() || { from: START_MIN, to: NOW };
+    // Eigenes Deck (Premium) – sonst alle Lieder im gewählten Jahreszeitraum. Gespielt wird immer gemischt.
+    const own = window.Decks.apply(songList());
+    deck = shuffle(own || window.YearFilter.filter(songList())); idx = 0; current = null; turn = 0; chosenSlot = null;
+    // Jeder bekommt ein zufälliges Startjahr zwischen 1970 und heute – bei Jahresfilter/eigenem Deck aus dessen Zeitraum
+    const ys = own && own.length ? own.map((s) => s.year) : null;
+    const { from, to } = (ys ? { from: Math.min(...ys), to: Math.max(...ys) } : window.YearFilter.range()) || { from: START_MIN, to: NOW };
     players.forEach((p) => { p.timeline = [{ start: true, year: from + Math.floor(Math.random() * (to - from + 1)) }]; });
     stopAudio();
     setPhase('ready');
@@ -818,6 +821,7 @@
     $('btnBuy').hidden = $('btnRestore').hidden = !inStore || has;
     $('btnPrApple').hidden = apple; $('btnPrApple').textContent = T('connect');
     $('btnPremium').classList.toggle('on', has);
+    window.Decks.render(); // Premium gekauft/wiederhergestellt -> eigene Decks freischalten
   }
   async function purchase(action) {
     try { await store[action](); } catch (e) { console.warn(e); toast(T('pFail')); }
@@ -918,7 +922,7 @@
   qm.addEventListener('click', (e) => { if (e.target === qm) { qm.hidden = true; if (wasPlaying) togglePause(false); } });
 
   // ---------- Ereignisse ----------
-  $('btnStart').addEventListener('click', () => { if (!songList().length) return toast(T('noneFound')); renderPlayerInputs(loadNames()); renderThink(); window.YearFilter.open(songList); show('players'); });
+  $('btnStart').addEventListener('click', () => { if (!songList().length) return toast(T('noneFound')); renderPlayerInputs(loadNames()); renderThink(); window.YearFilter.open(songList); window.Decks.open(songList); show('players'); });
   $('btnPlayersBack').addEventListener('click', () => show('start'));
   $('btnAddPlayer').addEventListener('click', () => addPlayerRow('', true));
   $('btnGo').addEventListener('click', () => { players = readPlayers(); newGame(); });

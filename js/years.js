@@ -37,8 +37,13 @@ window.YearFilter = (function () {
     const n = songs.filter(inRange).length;
     $('yrCount').textContent = n ? window.I18n.t('count', { n, all: songs.length }) : window.I18n.t('noSongs');
     $('yrCount').classList.toggle('empty', !n);
-    $('yrTabBadge').textContent = from > min || to < max ? `${from}–${to}` : '';
-    $('btnGo').disabled = !n;
+    // Eigenes Deck (Premium) aktiv? Dann gilt der Jahresfilter nicht.
+    const own = window.Decks && window.Decks.active();
+    $('yrTabBadge').textContent = own ? '🃏' : from > min || to < max ? `${from}–${to}` : '';
+    $('yearBox').classList.toggle('off', !!own);
+    $('yrDeckNote').hidden = !own;
+    if (own) $('yrDeckNote').textContent = window.I18n.t('deckNote', { name: own.name });
+    $('btnGo').disabled = own ? !window.Decks.count() : !n;
   }
 
   // Griff 0 = frühestes Jahr, Griff 1 = spätestes Jahr; sie dürfen sich treffen, aber nie kreuzen
@@ -145,6 +150,7 @@ window.YearFilter = (function () {
       update();
     },
     filter: (list) => list.filter(inRange),
+    refresh: () => { if (songs.length) render(); },
     // null, wenn nichts eingeschränkt ist
     range: () => (from > min || to < max ? { from, to } : null)
   };

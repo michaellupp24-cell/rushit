@@ -10,7 +10,9 @@
 window.Store = (function () {
   const KEY = 'rushit.premium';
   const bridge = () => window.RUSHIT_STORE || null;
-  const premium = () => !!bridge() && localStorage.getItem(KEY) === '1';
+  // Nur zum Testen auf dem eigenen PC (localhost): localStorage 'rushit.devPremium' = '1' schaltet Premium frei.
+  const dev = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('rushit.devPremium') === '1';
+  const premium = () => dev() || (!!bridge() && localStorage.getItem(KEY) === '1');
   const save = (on) => { localStorage.setItem(KEY, on ? '1' : '0'); return on; };
   async function ask(method) { return save(!!(await bridge()[method]())); }
   return {
