@@ -205,6 +205,7 @@
   // ---------- Hilfen ----------
   const fmt = (t) => { t = Math.max(0, Math.floor(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  window.toastRushit = (msg) => toast(msg); // auch für decks.js (Daumen)
   function toast(msg) {
     const t = document.createElement('div');
     t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
@@ -318,6 +319,8 @@
   function drawCard() {
     if (idx >= deck.length) return endGame();
     current = deck[idx++];
+    // Lied hat für die gewählte Quelle nichts (z. B. Quelle mitten im Spiel gewechselt) -> still überspringen
+    if (!window.Music.sourceFor(current)) { deck.splice(--idx, 1); return drawCard(); }
     if (shuffleTl) { shuffleTl.progress(1).kill(); shuffleTl = null; }
 
     // Musik sofort im Tipp-Ereignis starten (Autoplay-Regeln der Browser)
@@ -328,6 +331,7 @@
     if (revealTl) revealTl.kill();
     gsap.set(cardInner, { rotationY: 0, y: 0, rotationX: 0, rotationZ: 0 });
     gsap.set(appleLink, { opacity: 0 }); appleLink.hidden = true;
+    window.Decks.hideVotes();
     countdownEl.style.opacity = 0; lastCount = null; ring.classList.remove('blink');
     ringBar.style.strokeDashoffset = RING_C;
     timeEl.textContent = window.Music.fullSongs() ? (settings.think === 'inf' ? '0:00 · ∞' : `0:00 / ${fmt(Number(settings.think))}`) : `0:00 / 0:${window.Music.CLIP}`;
@@ -608,6 +612,7 @@
           appleLink.href = song.appleUrl; appleLink.hidden = false;
           gsap.fromTo(appleLink, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: D(0.4) });
         }
+        window.Decks.showVotes(song); // Premium: 👍/👎 – erst nach dem Aufdecken, damit nichts verraten wird
       });
   }
 
@@ -683,6 +688,7 @@
     if (revealTl) revealTl.progress(1).kill();
     stopFloat();
     gsap.to(appleLink, { opacity: 0, duration: 0.2 });
+    window.Decks.hideVotes();
     gsap.to(resultEl, { opacity: 0, duration: 0.2 });
     if (landed) return afterMove(); // Karte liegt schon in der Leiste
     const ghost = tl.querySelector('.ghost');
@@ -815,7 +821,7 @@
   function renderPremium() {
     const state = (id, on, yes, no) => { const el = $(id); el.textContent = T(on ? yes : no); el.classList.toggle('on', on); };
     const inStore = store.inStore(), has = store.premium(), apple = window.Music.appleMusic.isConnected();
-    state('prRushitState', has, 'pOn', 'pOff');
+    state('prRushitState', has, store.simulated() ? 'pSim' : 'pOn', 'pOff');
     state('prAppleState', apple, 'amOn', 'amOff');
     $('prRushitDesc').textContent = inStore ? T('pDesc') : `${T('pDesc')} ${T('pSoon')}`;
     $('btnBuy').hidden = $('btnRestore').hidden = !inStore || has;

@@ -18,10 +18,22 @@ window.Decks = (function () {
   // Spielbare Lieder (je nach Musikquelle) – auch im Hauptmenü, bevor die Lobby offen ist
   let getSongs = () => all().filter((s) => window.Music.playable(s));
   const store = () => localStorage.setItem(KEY, JSON.stringify(decks));
+
+  // ---------- Bewertungen (Premium): 1 = 👍, -1 = 👎 ----------
+  // 👍-Lieder bilden automatisch das Deck "Gefällt mir" (id 'liked'). 👎 nimmt ein Lied dort heraus.
+  const VOTES = 'rushit.votes', LIKED = 'liked';
+  let votes = {};
+  try { const v = JSON.parse(localStorage.getItem(VOTES)); if (v && typeof v === 'object') votes = v; } catch (e) {}
+  const likedDeck = () => ({ id: LIKED, name: '♥ ' + T('deckLiked'), songs: Object.keys(votes).filter((k) => votes[k] === 1), auto: true });
+  // Alle Decks inkl. "Gefällt mir" (steht immer oben, sobald es mindestens ein 👍 gibt)
+  const allDecks = () => { const l = likedDeck(); return (l.songs.length ? [l] : []).concat(decks); };
   const premium = () => window.Store.premium();
 
   // Aktives eigenes Deck (nur mit Premium; sonst wird immer mit allen Liedern gespielt)
-  function active() { return premium() ? decks.find((d) => d.id === activeId) || null : null; }
+  function active() {
+    const d = premium() ? allDecks().find((x) => x.id === activeId) : null;
+    return d && (!d.auto || d.songs.length >= MIN) ? d : null; // "Gefällt mir" erst ab MIN Liedern spielbar
+  }
   // Spielbare Lieder des aktiven Decks – oder null, wenn kein eigenes Deck aktiv ist
   function apply(list) {
     const d = active(); if (!d) return null;
@@ -50,9 +62,12 @@ window.Decks = (function () {
     $('deckHint').textContent = has ? T('deckShuffled') : T('deckLocked');
     $('btnNewDeck').textContent = has ? '＋ ' + T('deckNew') : '🔒 ' + T('deckPremium');
     $('btnDecksClose').textContent = T('done');
-    $('deckManageList').innerHTML = decks.map((x) => row({ edit: x.id, name: x.name, n: playableIn(x) }, false, !has,
-      has ? `<button class="deck-icon" data-edit="${esc(x.id)}" aria-label="${esc(T('deckEdit'))}">✎</button>
-      <button class="deck-icon" data-del="${esc(x.id)}" aria-label="${esc(T('remove'))}">🗑</button>` : '')).join('');
+    $('deckManageList').innerHTML = allDecks().map((x) => x.auto
+      ? row({ edit: '', name: x.name, n: playableIn(x) }, false, !has, '')
+      : row({ edit: x.id, name: x.name, n: playableIn(x) }, false, !has,
+        has ? `<button class="deck-icon" data-edit="${esc(x.id)}" aria-label="${esc(T('deckEdit'))}">✎</button>
+        <button class="deck-icon" data-del="${esc(x.id)}" aria-label="${esc(T('remove'))}">🗑</button>` : '')).join('');
+    $('deckLikedHint').textContent = has ? T('deckLikedHint') + ' ' + T('deckLikedMin', { n: MIN }) : '';
   }
   $('btnDecks').addEventListener('click', () => {
     renderManage(); manage.hidden = false;
@@ -62,7 +77,7 @@ window.Decks = (function () {
   manage.addEventListener('click', (e) => { if (e.target === manage) manage.hidden = true; });
   $('deckManageList').addEventListener('click', (e) => {
     const edit = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
-    if (edit && !edit.disabled) return openEditor(decks.find((x) => x.id === edit.dataset.edit));
+    if (edit && !edit.disabled && edit.dataset.edit) return openEditor(decks.find((x) => x.id === edit.dataset.edit));
     if (del) {
       const x = decks.find((y) => y.id === del.dataset.del);
       if (!x || !confirm(T('deckDelQ', { name: x.name }))) return;
@@ -80,9 +95,9 @@ window.Decks = (function () {
     const has = premium(), d = active();
     $('deckPickHead').textContent = '🃏 ' + T('deckPickHead');
     const rows = [{ id: '', name: T('deckAll'), n: getSongs().length }]
-      .concat(decks.map((x) => ({ id: x.id, name: x.name, n: playableIn(x) })));
-    $('deckPickList').innerHTML = rows.map((r) => row(r, (d ? d.id : '') === r.id, r.id !== '' && !has, '')).join('');
-    $('deckPickHint').textContent = !has ? T('deckLocked') : decks.length ? T('deckShuffled') : T('deckNone');
+      .concat(allDecks().map((x) => ({ id: x.id, name: x.name, n: playableIn(x) })));
+    $('deckPickList').innerHTML = rows.map((r) => row(r, (d ? d.id : '') === r.id, r.id !== '' && (!has || r.n < MIN), '')).join('');
+    $('deckPickHint').textContent = !has ? T('deckLocked') : allDecks().length ? T('deckShuffled') : T('deckNone');
     window.YearFilter.refresh();
   }
   $('deckPickList').addEventListener('click', (e) => {
@@ -164,6 +179,36 @@ window.Decks = (function () {
     select(editing.id); // neues/bearbeitetes Deck gleich auswählen (gilt fürs nächste Spiel)
   });
 
+  // ---------- Daumen im Spiel (nach dem Aufdecken) ----------
+  let votingKey = null;
+  function paintVotes() {
+    const v = votes[votingKey] || 0;
+    [['btnVoteUp', 1], ['btnVoteDown', -1]].forEach(([id, val]) => {
+      const b = $(id); b.classList.toggle('on', v === val); b.setAttribute('aria-pressed', v === val);
+    });
+  }
+  function showVotes(song) {
+    if (!premium() || !song) return hideVotes();
+    votingKey = keyOf(song);
+    $('btnVoteUp').setAttribute('aria-label', T('voteUp')); $('btnVoteDown').setAttribute('aria-label', T('voteDown'));
+    $('voteBar').setAttribute('aria-label', T('voteQ'));
+    paintVotes();
+    $('voteBar').hidden = false;
+    if (window.gsap) window.gsap.fromTo('#voteBar', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: 'back.out(1.6)' });
+  }
+  function hideVotes() { $('voteBar').hidden = true; votingKey = null; }
+  function vote(val) {
+    if (!votingKey || !premium()) return;
+    if (votes[votingKey] === val) delete votes[votingKey]; else votes[votingKey] = val; // nochmal tippen = zurücknehmen
+    localStorage.setItem(VOTES, JSON.stringify(votes));
+    paintVotes();
+    const b = $(val === 1 ? 'btnVoteUp' : 'btnVoteDown');
+    if (window.gsap) window.gsap.fromTo(b, { scale: 1.35 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1.2, 0.4)' });
+    if (val === 1 && votes[votingKey] === 1 && window.toastRushit) window.toastRushit(T('votedLiked'));
+  }
+  $('btnVoteUp').addEventListener('click', () => vote(1));
+  $('btnVoteDown').addEventListener('click', () => vote(-1));
+
   window.I18n.onChange(render); // Sprache wechselt man nur in den Einstellungen, nicht im offenen Editor
 
   return {
@@ -171,6 +216,8 @@ window.Decks = (function () {
     open(list) { getSongs = list; render(); },
     render,
     active,
+    showVotes,
+    hideVotes,
     apply,
     count: () => { const d = active(); return d ? playableIn(d) : 0; }
   };

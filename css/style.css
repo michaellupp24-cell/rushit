@@ -540,3 +540,17 @@ body.reduced .how-eq i:nth-child(odd) { transform: scaleY(.55); }
 #decksModal .deck-list { max-height: 46dvh; }
 #decksModal .modal-box > p:not(.ls-hint) { font-size: .95rem; font-weight: 700; }
 #decksModal .modal-box p.ls-hint { font-size: .8rem; font-weight: 400; opacity: .8; }
+/* Premium: Lied bewerten (nach dem Aufdecken), neben dem Apple-Music-Link */
+.reveal-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.reveal-row:not(:has(> :not([hidden]))) { display: none; }
+.vote-bar { display: inline-flex; gap: 8px; }
+.vote-bar[hidden] { display: none; }
+.vote-btn { width: 50px; height: 46px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55); font-size: 1.35rem; cursor: pointer; filter: grayscale(.6); opacity: .85; transition: filter .2s, opacity .2s, border-color .2s, background .2s; }
+.vote-btn.on { filter: none; opacity: 1; }
+#btnVoteUp.on { border-color: #7ed957; background: rgba(126,217,87,.25); box-shadow: 0 0 14px rgba(126,217,87,.55); }
+#btnVoteDown.on { border-color: #ff4058; background: rgba(255,64,88,.22); box-shadow: 0 0 14px rgba(255,64,88,.5); }
+/* Daumen: feste Leiste am rechten Bildschirmrand (übereinander), nur nach dem Aufdecken */
+#voteBar { position: absolute; right: max(8px, env(safe-area-inset-right)); top: 50%; translate: 0 -50%; z-index: 30;
+  flex-direction: column; gap: 10px; padding: 8px 6px; border-radius: 16px; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); }
+#voteBar:not([hidden]) { display: inline-flex; }
+#voteBar .vote-btn { width: 52px; height: 52px; font-size: 1.5rem; }

@@ -9,5 +9,12 @@ window.RUSHIT_CONFIG = {
   musicKitDeveloperToken: '',   // hier den Token eintragen (beginnt mit "eyJ…")
   appName: 'RUSHIT',
   appBuild: '1.0.0',
-  storefront: 'de'
+  storefront: 'de',
+
+  // SIMULIERTES PREMIUM – nur für die Browser-Version (GitHub Pages) zum Ausprobieren.
+  // true  = im Browser sind alle Premium-Funktionen (z. B. eigene Decks) freigeschaltet.
+  // In der App-Store-Version hat das KEINE Wirkung: Sobald die App-Hülle (window.RUSHIT_STORE)
+  // da ist, zählt nur der echte Kauf – und nur der schaltet die Werbung ab.
+  // Vor der Veröffentlichung der App trotzdem auf false setzen, damit die Web-Version nichts verschenkt.
+  simulatePremiumInBrowser: true
 };
