@@ -1,0 +1,26 @@
+// RUSHIT – Schnittstelle zum App Store: Premium-Kauf und Werbung.
+// Im Browser gibt es sie nicht: dann läuft keine Werbung und man kann nichts kaufen.
+// Die App-Store-Hülle muss vor diesem Skript (oder spätestens vor dem ersten Zug) bereitstellen:
+//   window.RUSHIT_STORE = {
+//     showAd():     Promise           – zeigt eine Werbung, erfüllt sich nach dem Schließen
+//     isPremium():  Promise<boolean>  – ist Premium gekauft?
+//     buyPremium(): Promise<boolean>  – startet den In-App-Kauf
+//     restore():    Promise<boolean>  – stellt einen früheren Kauf wieder her (verlangt Apple)
+//   };
+window.Store = (function () {
+  const KEY = 'rushit.premium';
+  const bridge = () => window.RUSHIT_STORE || null;
+  const premium = () => !!bridge() && localStorage.getItem(KEY) === '1';
+  const save = (on) => { localStorage.setItem(KEY, on ? '1' : '0'); return on; };
+  async function ask(method) { return save(!!(await bridge()[method]())); }
+  return {
+    inStore: () => !!bridge(),
+    premium,
+    buy: () => ask('buyPremium'),
+    restore: () => ask('restore'),
+    refresh: () => (bridge() ? ask('isPremium') : Promise.resolve(false)),
+    // Werbung: nur in der App-Store-Version und ohne Premium. Hängt sie, geht das Spiel nach 90 s weiter.
+    adsDue: () => !!bridge() && !premium(),
+    showAd: () => Promise.race([Promise.resolve().then(() => bridge().showAd()), new Promise((r) => setTimeout(r, 90000))]).catch((e) => console.warn(e))
+  };
+})();
