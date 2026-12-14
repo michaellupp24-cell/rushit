@@ -19,7 +19,9 @@ window.Store = (function () {
     buy: () => ask('buyPremium'),
     restore: () => ask('restore'),
     refresh: () => (bridge() ? ask('isPremium') : Promise.resolve(false)),
-    // Werbung: nur in der App-Store-Version und ohne Premium. Hängt sie, geht das Spiel nach 90 s weiter.
+    // Werbung: nur in der App-Store-Version, ohne Premium und nur nach Spielende (siehe app.js endAd).
+    // Premium entfernt nur diese Werbung – Musik (Hörproben, ganze Lieder mit Apple Music) ist nie daran gebunden.
+    // Hängt sie, geht es nach 90 s weiter.
     adsDue: () => !!bridge() && !premium(),
     showAd: () => Promise.race([Promise.resolve().then(() => bridge().showAd()), new Promise((r) => setTimeout(r, 90000))]).catch((e) => console.warn(e))
   };

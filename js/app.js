@@ -313,7 +313,6 @@
 
   // ---------- Karte ziehen ----------
   function drawCard() {
-    if (adRunning) return;
     if (idx >= deck.length) return endGame();
     current = deck[idx++];
     if (shuffleTl) { shuffleTl.progress(1).kill(); shuffleTl = null; }
@@ -698,7 +697,6 @@
     if (idx >= deck.length) return endGame();
     turn = (turn + 1) % players.length;
     setPhase('ready');
-    if (turn === 0) roundAd(); // alle waren einmal dran
     dockDeck(false);
     renderScoreboard(); renderTurn(); renderTimeline();
     gsap.from('#timeline > *', { x: 30, opacity: 0, stagger: 0.03, duration: D(0.3), ease: 'power2.out', clearProps: 'transform,opacity' });
@@ -706,17 +704,23 @@
     if (deckEl.children.length) gsap.fromTo(deckEl.lastElementChild, { y: -14 }, { y: -(deckEl.children.length - 1) * 3, duration: 0.6, ease: 'bounce.out', repeat: 1, repeatDelay: 0.6 });
   }
 
-  // Werbung zwischen zwei Runden (nur App-Store-Version ohne Premium). Solange sie läuft, keine neue Karte.
-  let adRunning = false;
-  async function roundAd() {
-    if (adRunning || !window.Store.adsDue()) return;
+  // Werbung NUR nach Spielende (nur App-Store-Version ohne RUSHIT Premium), nie mitten im Spiel.
+  // Sie kommt, wenn man den Endbildschirm verlässt ("Neu mischen" / "Zum Start"),
+  // damit Rangliste und Siegerehrung vorher in Ruhe zu sehen sind. Einmal pro Spiel.
+  let adPending = false, adRunning = false;
+  async function endAd() {
+    if (!adPending || adRunning) return;
+    adPending = false;
+    if (!window.Store.adsDue()) return;
     adRunning = true;
     await window.Store.showAd();
     adRunning = false;
   }
+  const afterEndAd = (fn) => async () => { if (adRunning) return; await endAd(); fn(); };
 
   // ---------- Ende ----------
   function endGame() {
+    adPending = true;
     stopAudio();
     setPhase('ready');
     $('endTitle').innerHTML = `Стоп!<br><small>${T('deckEmpty')}</small>`;
@@ -735,6 +739,7 @@
     gsap.from('#ranking li', { x: -40, opacity: 0, stagger: 0.08, duration: D(0.4), delay: D(0.7), ease: 'back.out(2)' });
   }
   function winGame(winners) {
+    adPending = true;
     stopAudio();
     setPhase('ready');
     const names = winners.map((w) => w.name);
@@ -924,8 +929,8 @@
   $('btnReveal').addEventListener('click', reveal);
   $('btnNext').addEventListener('click', () => nextCard());
   $('btnSkip').addEventListener('click', skipBroken);
-  $('btnReshuffle').addEventListener('click', newGame);
-  $('btnEndHome').addEventListener('click', goHome);
+  $('btnReshuffle').addEventListener('click', afterEndAd(newGame));
+  $('btnEndHome').addEventListener('click', afterEndAd(goHome));
   $('btnHome').addEventListener('click', askQuit);
 
   const sm = $('settingsModal');
