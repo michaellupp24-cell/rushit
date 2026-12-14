@@ -272,6 +272,19 @@
       return song.preview || song.appleId ? apple : null;
     },
     previewSource() { return apple; },
+    // Online-Spiel: Lieder starten dort auch ohne eigenes Tippen (Zug kommt vom Mitspieler).
+    // Handys erlauben das nur, wenn der Ton vorher einmal in einem Tipp-Ereignis "freigeschaltet" wurde.
+    unlock() {
+      try {
+        apple.ensureGraph();
+        const a = apple.audio;
+        if (a.getAttribute('src')) return;
+        a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+        const p = a.play();
+        const done = () => { if (a.src.startsWith('data:')) { a.pause(); a.removeAttribute('src'); a.load(); } };
+        if (p && p.then) p.then(done, done); else done();
+      } catch (e) { console.warn(e); }
+    },
     prepareYouTube() { return yt.prepare('ytPlayer'); },
     isFull(src) { return src === full || src === yt; },
     isYouTube(src) { return src === yt; },

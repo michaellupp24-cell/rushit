@@ -554,3 +554,33 @@ body.reduced .how-eq i:nth-child(odd) { transform: scaleY(.55); }
   flex-direction: column; gap: 10px; padding: 8px 6px; border-radius: 16px; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); }
 #voteBar:not([hidden]) { display: inline-flex; }
 #voteBar .vote-btn { width: 52px; height: 52px; font-size: 1.5rem; }
+
+/* ===== Online spielen ===== */
+.btn-online { background: linear-gradient(180deg, #2b6fd6, #123a7a); color: #fff; border: 2px solid #8fd3f7; box-shadow: 0 0 18px rgba(143,211,247,.45); }
+.online-box { display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center; max-height: 90dvh; overflow-y: auto; }
+#onStart { display: flex; flex-direction: column; gap: 10px; }
+#onStart[hidden], #onWait[hidden] { display: none; }
+.on-label { font-weight: 700; font-size: .9rem; text-align: left; }
+.on-or { display: flex; align-items: center; gap: 10px; font-size: .8rem; opacity: .75; margin-top: 4px; }
+.on-or::before, .on-or::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.3); }
+.on-code { text-align: center; font-family: var(--display); font-size: 1.8rem; letter-spacing: .35em; text-transform: uppercase; }
+.on-status { min-height: 1.2em; font-size: .9rem; margin: 0; }
+.on-status.bad { color: #ff8a9a; font-weight: 700; }
+.ol-code { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 0; }
+.ol-code small { width: 100%; font-size: .75rem; opacity: .8; }
+.ol-code b { font-family: var(--display); font-size: 2.4rem; letter-spacing: .3em; color: #fdeaa2; text-shadow: 0 0 16px rgba(253,234,162,.6); }
+.on-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 34dvh; overflow-y: auto; }
+.on-list li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 2px solid var(--l); font-weight: 700; text-align: left; }
+.on-list li small { margin-left: auto; font-size: .7rem; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,.15); }
+.on-list li small + small { margin-left: 6px; }
+.on-list .player-dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--l), var(--d)); flex: none; }
+.online-lobby { width: min(86vw, 380px); margin: 0 auto 10px; padding: 12px; border-radius: 16px; background: rgba(0,0,0,.35); border: 2px solid rgba(143,211,247,.5); }
+.online-lobby[hidden] { display: none; }
+body.online-host #playerList, body.online-host #btnAddPlayer { display: none; }
+/* Zuschauen (nicht dran) */
+.spec-info { margin: 0; font-weight: 700; text-align: center; opacity: .9; }
+.spec-info:empty { display: none; }
+#screenGame.spectator #btnReveal, #screenGame.spectator #btnNext, #screenGame.spectator #btnSkip { display: none; }
+#screenGame.spectator .deck { cursor: default; }
+#btnTapSound[hidden] { display: none; }
+body.online-client #btnReshuffle { display: none; }

@@ -51,6 +51,47 @@
   const score = (p) => p.timeline.length - 1; // Startkarte zählt nicht
   const active = () => players[turn];
 
+  // ---------- Online (Lobby mit Code, siehe online.js) ----------
+  // Jedes Handy führt das Spiel selbst aus; übertragen werden nur die Spielzüge (ziehen, legen, aufdecken, weiter).
+  // Nur wer dran ist, kann tippen – alle anderen schauen zu und hören dasselbe Lied auf ihrem eigenen Handy.
+  const ON = window.Online;
+  let online = false;
+  const keyOf = (s) => (s.appleId ? 'a:' + s.appleId : 'y:' + s.yt);
+  // Wer führt den Zug für Spieler i aus? Dessen Handy – ist es weg, übernimmt der Host.
+  const actorOf = (i) => { const p = players[i]; if (!p || !p.peer) return null; return ON.isGone(p.peer) ? ON.hostId : p.peer; };
+  const myTurn = () => !online || !players.length || actorOf(turn) === ON.myId;
+  function emit(a, data) { if (online) ON.act(a, data); }
+  function setSpectator() {
+    const watch = online && players.length && !myTurn();
+    game.classList.toggle('spectator', !!watch);
+    $('specInfo').textContent = watch ? T('onWatch', { name: active().name }) : '';
+  }
+  function soundHelp(on) { $('btnTapSound').hidden = !on; if (on) $('btnTapSound').textContent = T('onTapSound'); }
+  // Züge der anderen nacheinander ausführen. Kommt einer zu früh (Animation läuft noch), kurz warten.
+  const queue = []; let qTimer = 0;
+  const canApply = (a) => ({ draw: phase === 'ready', slot: phase === 'playing', reveal: phase === 'playing' && chosenSlot !== null,
+    next: phase === 'revealed', broken: phase === 'playing' || phase === 'error', skip: phase === 'playing' || phase === 'error' })[a];
+  function runQueue() {
+    clearTimeout(qTimer);
+    while (queue.length) {
+      const q = queue[0];
+      if (!online || currentScreen !== game) { queue.length = 0; return; }
+      if (!canApply(q.m.a)) {
+        if (Date.now() - q.t < 8000) { qTimer = setTimeout(runQueue, 120); return; }
+        console.warn('Online-Zug übersprungen', q.m); queue.shift(); continue;
+      }
+      queue.shift();
+      const m = q.m;
+      if (m.a === 'draw') drawCard();
+      else if (m.a === 'slot') { chosenSlot = m.i; renderTimeline({ animateGhost: true }); }
+      else if (m.a === 'reveal') reveal();
+      else if (m.a === 'next') nextCard();
+      else if (m.a === 'broken') showBroken(true);
+      else if (m.a === 'skip') { if (phase !== 'error') showBroken(true); skipBroken(); }
+    }
+  }
+  ON.on('action', (m) => { queue.push({ m, t: Date.now() }); runQueue(); });
+
   function loadNames() {
     try { const n = JSON.parse(localStorage.getItem('rushit.players')); if (Array.isArray(n) && n.length) return n; } catch (e) {}
     return [`${T('player')} 1`, `${T('player')} 2`];
@@ -113,6 +154,7 @@
     const p = active();
     const t = $('turn'); t.style.cssText = colVars(p.color);
     $('turnName').textContent = T('turn', { name: p.name });
+    setSpectator();
     gsap.fromTo(t, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: D(0.5), ease: 'back.out(2.5)' });
   }
 
@@ -125,7 +167,7 @@
   }
   function renderTimeline(opts = {}) {
     const p = active();
-    const canPlace = phase === 'playing';
+    const canPlace = phase === 'playing' && myTurn();
     let html = '';
     p.timeline.forEach((c, i) => {
       html += chosenSlot === i ? '<div class="tl-card ghost" data-slot="' + i + '"><span>?</span></div>' : `<button class="tl-slot" data-slot="${i}" ${canPlace ? '' : 'disabled'} aria-label="${T('placeHere')}">＋</button>`;
@@ -135,7 +177,8 @@
     html += chosenSlot === n ? `<div class="tl-card ghost" data-slot="${n}"><span>?</span></div>` : `<button class="tl-slot" data-slot="${n}" ${canPlace ? '' : 'disabled'} aria-label="${T('placeHere')}">＋</button>`;
     tl.innerHTML = html;
     tl.classList.toggle('placing', canPlace);
-    $('tlLabel').textContent = phase === 'playing'
+    $('tlLabel').textContent = !myTurn() ? T('onWatch', { name: p.name })
+      : phase === 'playing'
       ? (chosenSlot === null ? T('tapPlus', { name: p.name }) : T('sure'))
       : phase === 'error' ? T('brokenLabel')
       : T(phase === 'ready' ? 'tapDeck' : 'timeline', { name: p.name });
@@ -145,6 +188,7 @@
       if (opts.animateGhost) gsap.fromTo(ghost, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: D(0.4), ease: 'back.out(2.5)' });
     }
     updateRevealBtn();
+    setSpectator();
   }
   // Zeitleiste wischen: am Handy macht das der Browser, mit der Maus ziehen oder das Mausrad drehen
   (function () {
@@ -171,9 +215,10 @@
     tl.addEventListener('click', (e) => { if (dragged && e.detail) { e.stopImmediatePropagation(); dragged = false; } }, true);
   })();
   tl.addEventListener('click', (e) => {
-    const b = e.target.closest('.tl-slot'); if (!b || phase !== 'playing') return;
+    const b = e.target.closest('.tl-slot'); if (!b || phase !== 'playing' || !myTurn()) return;
     chosenSlot = +b.dataset.slot;
     renderTimeline({ animateGhost: true });
+    emit('slot', { i: chosenSlot });
     if (navigator.vibrate) navigator.vibrate(15);
   });
   function updateRevealBtn() {
@@ -294,14 +339,29 @@
   }
 
   // ---------- Neues Spiel ----------
-  function newGame() {
-    // Eigenes Deck (Premium) – sonst alle Lieder im gewählten Jahreszeitraum. Gespielt wird immer gemischt.
-    const own = window.Decks.apply(songList());
-    deck = shuffle(own || window.YearFilter.filter(songList())); idx = 0; current = null; turn = 0; chosenSlot = null;
-    // Jeder bekommt ein zufälliges Startjahr zwischen 1970 und heute – bei Jahresfilter/eigenem Deck aus dessen Zeitraum
-    const ys = own && own.length ? own.map((s) => s.year) : null;
-    const { from, to } = (ys ? { from: Math.min(...ys), to: Math.max(...ys) } : window.YearFilter.range()) || { from: START_MIN, to: NOW };
-    players.forEach((p) => { p.timeline = [{ start: true, year: from + Math.floor(Math.random() * (to - from + 1)) }]; });
+  function newGame(remote) {
+    if (remote && remote.deck) {
+      // Online-Gast: Stapel, Spieler, Startjahre und Regeln kommen vom Host
+      const byKey = new Map((window.RUSHIT_SONGS || []).map((s) => [keyOf(s), s]));
+      deck = remote.deck.map((k) => byKey.get(k)).filter(Boolean);
+      players = remote.players.map((p) => ({ name: p.name, color: p.color, peer: p.peer, timeline: [{ start: true, year: p.start }] }));
+      GOAL = remote.goal; settings.think = remote.think; window.Music.mode = remote.mode;
+      renderSource();
+    } else {
+      if (online) players = players.filter((p) => !ON.isGone(p.peer)); // Online: wer gegangen ist, spielt die neue Runde nicht mit
+      // Eigenes Deck (Premium) – sonst alle Lieder im gewählten Jahreszeitraum. Gespielt wird immer gemischt.
+      const own = window.Decks.apply(songList());
+      deck = shuffle(own || window.YearFilter.filter(songList()));
+      // Jeder bekommt ein zufälliges Startjahr zwischen 1970 und heute – bei Jahresfilter/eigenem Deck aus dessen Zeitraum
+      const ys = own && own.length ? own.map((s) => s.year) : null;
+      const { from, to } = (ys ? { from: Math.min(...ys), to: Math.max(...ys) } : window.YearFilter.range()) || { from: START_MIN, to: NOW };
+      players.forEach((p) => { p.timeline = [{ start: true, year: from + Math.floor(Math.random() * (to - from + 1)) }]; });
+      if (online) ON.start({ // Online-Host: allen dasselbe Spiel schicken
+        deck: deck.map(keyOf), goal: GOAL, think: settings.think, mode: window.Music.mode,
+        players: players.map((p) => ({ name: p.name, color: p.color, peer: p.peer, start: p.timeline[0].year })),
+      });
+    }
+    idx = 0; current = null; turn = 0; chosenSlot = null; queue.length = 0;
     stopAudio();
     setPhase('ready');
     gsap.set(deckEl, { xPercent: -50, yPercent: -55, x: 0, y: 0, scale: 1 });
@@ -332,6 +392,7 @@
     gsap.set(cardInner, { rotationY: 0, y: 0, rotationX: 0, rotationZ: 0 });
     gsap.set(appleLink, { opacity: 0 }); appleLink.hidden = true;
     window.Decks.hideVotes();
+    soundHelp(false);
     countdownEl.style.opacity = 0; lastCount = null; ring.classList.remove('blink');
     ringBar.style.strokeDashoffset = RING_C;
     timeEl.textContent = window.Music.fullSongs() ? (settings.think === 'inf' ? '0:00 · ∞' : `0:00 / ${fmt(Number(settings.think))}`) : `0:00 / 0:${window.Music.CLIP}`;
@@ -424,7 +485,11 @@
       .catch(failed);
   }
   // Fehlerkarte: grau, "Fehler", weiter mit der nächsten Karte (gleicher Spieler)
-  function showBroken() {
+  function showBroken(remote) {
+    // Online und gerade nicht dran: Lied geht nur bei MIR nicht (oder Ton blockiert) -> Spiel läuft weiter,
+    // ich bekomme einen Knopf, um den Ton per Tippen zu starten.
+    if (online && !remote && !myTurn()) { stopAudio(); source = null; soundHelp(true); return; }
+    if (online && !remote) emit('broken');
     stopAudio();
     source = null;
     setExpired(false);
@@ -689,6 +754,7 @@
     stopFloat();
     gsap.to(appleLink, { opacity: 0, duration: 0.2 });
     window.Decks.hideVotes();
+    soundHelp(false);
     gsap.to(resultEl, { opacity: 0, duration: 0.2 });
     if (landed) return afterMove(); // Karte liegt schon in der Leiste
     const ghost = tl.querySelector('.ghost');
@@ -737,6 +803,7 @@
     $('trophy').hidden = true;
     renderRanking();
     window.Fx.setMode('party');
+    endScreenOnline();
     show('end');
     gsap.delayedCall(D(0.6), () => { window.Fx.confettiBurst('gold'); gsap.delayedCall(0.8, () => window.Fx.confettiBurst('rot')); });
     gsap.delayedCall(3, () => window.Fx.setMode('idle'));
@@ -759,6 +826,7 @@
     renderRanking();
     window.Fx.setMode('party');
     window.Fx.Beat.use(null); window.Fx.Beat.playing = true; // Party-Puls für die Siegerehrung
+    endScreenOnline();
     show('end');
     gsap.fromTo('#trophy', { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: D(1), delay: D(0.4), ease: 'elastic.out(1, 0.4)' });
     if (!settings.reduced) gsap.to('#trophy', { y: -12, rotation: 6, yoyo: true, repeat: -1, duration: 0.7, ease: 'sine.inOut', delay: 1.4 });
@@ -768,6 +836,7 @@
   }
 
   function goHome() {
+    if (online) leaveOnline();
     stopAudio(); setPhase('ready'); current = null;
     window.Fx.setMode('idle');
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
@@ -929,16 +998,25 @@
 
   // ---------- Ereignisse ----------
   $('btnStart').addEventListener('click', () => { if (!songList().length) return toast(T('noneFound')); renderPlayerInputs(loadNames()); renderThink(); window.YearFilter.open(songList); window.Decks.open(songList); show('players'); });
-  $('btnPlayersBack').addEventListener('click', () => show('start'));
+  $('btnPlayersBack').addEventListener('click', () => { if (online) leaveOnline(); show('start'); });
   $('btnAddPlayer').addEventListener('click', () => addPlayerRow('', true));
-  $('btnGo').addEventListener('click', () => { players = readPlayers(); newGame(); });
-  deckEl.addEventListener('click', () => { if (phase === 'ready' && players.length) drawCard(); });
+  $('btnGo').addEventListener('click', () => {
+    if (online) {
+      const m = ON.members();
+      if (m.length < 2) return toast(T('onNeed2'));
+      window.Music.unlock();
+      players = m.map((x, i) => ({ name: x.name, color: PLAYER_COLORS[i % PLAYER_COLORS.length], peer: x.id, timeline: [] }));
+    } else players = readPlayers();
+    newGame();
+  });
+  deckEl.addEventListener('click', () => { if (phase === 'ready' && players.length && myTurn()) { drawCard(); emit('draw'); } });
   deckEl.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && phase === 'ready') { e.preventDefault(); drawCard(); } });
   $('btnPause').addEventListener('click', () => togglePause());
   $('btnReplay').addEventListener('click', replay);
-  $('btnReveal').addEventListener('click', reveal);
-  $('btnNext').addEventListener('click', () => nextCard());
-  $('btnSkip').addEventListener('click', skipBroken);
+  $('btnReveal').addEventListener('click', () => { if (myTurn() && phase === 'playing' && chosenSlot !== null) { reveal(); emit('reveal'); } });
+  $('btnNext').addEventListener('click', () => { if (myTurn() && phase === 'revealed') { nextCard(); emit('next'); } });
+  $('btnSkip').addEventListener('click', () => { if (myTurn() && phase === 'error') { skipBroken(); emit('skip'); } });
+  $('btnTapSound').addEventListener('click', () => { soundHelp(false); if (current && (phase === 'playing' || phase === 'revealed')) { startMusic(current); if (phase === 'revealed') keepPlaying(); } });
   $('btnReshuffle').addEventListener('click', afterEndAd(newGame));
   $('btnEndHome').addEventListener('click', afterEndAd(goHome));
   $('btnHome').addEventListener('click', askQuit);
@@ -972,8 +1050,111 @@
   $('optSound').addEventListener('change', (e) => localStorage.setItem('rushit.sound', e.target.checked ? '1' : '0'));
 
   // Sprache gewechselt: feste Texte macht I18n selbst, hier die laufenden
+  // ---------- Online spielen: Fenster, Lobby, Verbindung ----------
+  const om = $('onlineModal');
+  let saved = null; // eigene Einstellungen, die ein Online-Spiel (als Gast) vorübergehend überschreibt
+  function onlineTexts() {
+    $('btnOnline').textContent = '🌐 ' + T('onBtn');
+    $('onTitle').textContent = '🌐 ' + T('onBtn');
+    $('onNameLbl').textContent = T('onName');
+    $('btnOnCreate').textContent = T('onCreate');
+    $('onOr').textContent = T('onOr');
+    $('btnOnJoin').textContent = T('onJoin');
+    $('btnOnClose').textContent = ON.role === 'client' ? T('onLeave') : T('onClose');
+    $('olCodeLbl').textContent = $('onWaitLbl').textContent = T('onCodeLbl');
+    $('btnOlShare').textContent = T('onShare');
+    $('olHint').textContent = T('onHostHint');
+    renderMembers(ON.members());
+  }
+  function renderMembers(list) {
+    const html = list.map((m, i) => `<li style="${colVars(PLAYER_COLORS[i % PLAYER_COLORS.length])}"><span class="player-dot"></span><span>${esc(m.name)}</span>`
+      + `${m.id === ON.hostId ? `<small>${T('onHostTag')}</small>` : ''}${m.id === ON.myId ? `<small>${T('onYou')}</small>` : ''}</li>`).join('');
+    $('olList').innerHTML = html; $('onWaitList').innerHTML = html;
+    const host = list.find((m) => m.id === ON.hostId);
+    $('onWaitText').textContent = T('onWaitHost', { name: host ? host.name : 'Host' });
+    $('btnGo').disabled = online && ON.role === 'host' && list.length < 2;
+  }
+  function onStatus(msg, bad) { const el = $('onStatus'); el.textContent = msg || ''; el.classList.toggle('bad', !!bad); }
+  function onBusy(on) { $('btnOnCreate').disabled = $('btnOnJoin').disabled = on; }
+  const onError = (e) => T({ notfound: 'errNotFound', badcode: 'errBadCode', started: 'errStarted', full: 'errFull' }[e && e.type] || 'errNet');
+  const myName = () => { const n = $('onName').value.trim().slice(0, 16) || loadNames()[0]; localStorage.setItem('rushit.onName', n); return n; };
+  function openOnline() {
+    $('onName').value = localStorage.getItem('rushit.onName') || loadNames()[0];
+    $('onStart').hidden = false; $('onWait').hidden = true; onStatus(''); onBusy(false);
+    onlineTexts(); pop(om);
+  }
+  function enterOnline(role) {
+    online = true;
+    saved = { mode: window.Music.mode, goal: GOAL, think: settings.think };
+    document.body.classList.toggle('online-host', role === 'host');
+    document.body.classList.toggle('online-client', role === 'client');
+  }
+  function leaveOnline() {
+    ON.leave();
+    online = false; queue.length = 0;
+    document.body.classList.remove('online-host', 'online-client');
+    game.classList.remove('spectator'); soundHelp(false);
+    $('onlineBox').hidden = true; $('btnGo').disabled = false; window.YearFilter.refresh();
+    if (saved) { window.Music.mode = saved.mode; GOAL = saved.goal; settings.think = saved.think; saved = null; renderSource(); renderGoal(); renderThink(); }
+  }
+  $('btnOnline').addEventListener('click', openOnline);
+  $('btnOnClose').addEventListener('click', () => { if (ON.role === 'client') leaveOnline(); om.hidden = true; });
+  $('onCode').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+  $('onCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnOnJoin').click(); });
+  $('btnOnCreate').addEventListener('click', async () => {
+    if (!songList().length) return toast(T('noneFound'));
+    window.Music.unlock(); onBusy(true); onStatus(T('onCreating'));
+    try {
+      const code = await ON.create(myName());
+      enterOnline('host');
+      om.hidden = true;
+      $('olCode').textContent = code; $('onlineBox').hidden = false;
+      renderThink(); window.YearFilter.open(songList); window.Decks.open(songList);
+      document.querySelector('.lobby-tabs [data-tab="players"]').click();
+      onlineTexts(); show('players');
+    } catch (e) { console.warn(e); onStatus(onError(e), true); }
+    onBusy(false);
+  });
+  $('btnOnJoin').addEventListener('click', async () => {
+    window.Music.unlock(); onBusy(true); onStatus(T('onConnecting'));
+    try {
+      const code = await ON.join($('onCode').value, myName());
+      enterOnline('client');
+      $('onStart').hidden = true; $('onWait').hidden = false; $('onWaitCode').textContent = code;
+      onStatus(''); onlineTexts();
+    } catch (e) { console.warn(e); onStatus(onError(e), true); }
+    onBusy(false);
+  });
+  $('btnOlShare').addEventListener('click', async () => {
+    const text = T('onShareText', { code: ON.code }), url = location.href.split('#')[0];
+    try {
+      if (navigator.share) await navigator.share({ title: 'RUSHIT', text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); toast(T('onCopied')); }
+    } catch (e) { /* abgebrochen */ }
+  });
+  ON.on('members', (list) => renderMembers(list));
+  ON.on('start', (m) => { om.hidden = true; $('endWait').textContent = ''; if (!online) return; newGame(m); });
+  ON.on('gone', (id) => {
+    const p = players.find((x) => x.peer === id) || ON.members().find((x) => x.id === id);
+    if (p) toast(T('onGone', { name: p.name }));
+    if (currentScreen === game) { setSpectator(); renderTimeline(); }
+  });
+  ON.on('closed', (why) => {
+    if (!online) return;
+    toast(T(why === 'hostLeft' ? 'onHostLeft' : 'onLost'));
+    online = true; // damit goHome/leaveOnline sauber aufräumt
+    if (!om.hidden) { leaveOnline(); om.hidden = true; return; }
+    if (currentScreen === screens.start) leaveOnline(); else goHome();
+  });
+  // Endbildschirm online: nur der Host mischt neu
+  function endScreenOnline() {
+    if (!online || ON.role !== 'client') { $('endWait').textContent = ''; return; }
+    const host = ON.members().find((m) => m.id === ON.hostId);
+    $('endWait').textContent = T('onEndWait', { name: host ? host.name : 'Host' });
+  }
+
   window.I18n.onChange(() => {
-    renderAppleBtn();
+    renderAppleBtn(); onlineTexts();
     if (currentScreen !== game || !players.length) return;
     renderTurn(); renderTimeline(); setPauseLabel();
     if (phase === 'revealed') { $('btnNext').textContent = nextLabel(); resultEl.textContent = resultText(resultEl.classList.contains('ok')); }
@@ -985,6 +1166,7 @@
   applySettings();
   renderAppleBtn();
   renderSource();
+  onlineTexts();
   animateStart();
   store.refresh().then(renderPremium).catch((e) => console.warn(e));
 
