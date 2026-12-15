@@ -11,6 +11,10 @@ window.RUSHIT_CONFIG = {
   appBuild: '1.0.0',
   storefront: 'de',
 
+  // YouTube als Musikquelle anbieten? false = Musik NUR über Apple (Hörproben bzw. Apple Music).
+  // Der YouTube-Code bleibt im Projekt, er wird nur nicht mehr angeboten. Wieder einschalten: true.
+  youtube: false,
+
   // SIMULIERTES PREMIUM – nur für die Browser-Version (GitHub Pages) zum Ausprobieren.
   // true  = im Browser sind alle Premium-Funktionen (z. B. eigene Decks) freigeschaltet.
   // In der App-Store-Version hat das KEINE Wirkung: Sobald die App-Hülle (window.RUSHIT_STORE)

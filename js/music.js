@@ -263,8 +263,10 @@
       }
     },
     // Gewählte Musikquelle: 'apple' (Hörprobe bzw. ganzes Lied mit Apple Music) oder 'youtube'
-    mode: localStorage.getItem('rushit.source') === 'youtube' ? 'youtube' : 'apple',
-    setMode(m) { this.mode = m === 'youtube' ? 'youtube' : 'apple'; localStorage.setItem('rushit.source', this.mode); },
+    // (YouTube nur, wenn in config.js erlaubt – sonst immer Apple)
+    youtubeEnabled: CFG.youtube !== false,
+    mode: CFG.youtube !== false && localStorage.getItem('rushit.source') === 'youtube' ? 'youtube' : 'apple',
+    setMode(m) { this.mode = m === 'youtube' && this.youtubeEnabled ? 'youtube' : 'apple'; localStorage.setItem('rushit.source', this.mode); },
     // Welche Quelle spielt dieses Lied?
     sourceFor(song) {
       if (this.mode === 'youtube' && song.yt) return yt;

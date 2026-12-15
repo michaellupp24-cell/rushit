@@ -345,7 +345,8 @@
       const byKey = new Map((window.RUSHIT_SONGS || []).map((s) => [keyOf(s), s]));
       deck = remote.deck.map((k) => byKey.get(k)).filter(Boolean);
       players = remote.players.map((p) => ({ name: p.name, color: p.color, peer: p.peer, timeline: [{ start: true, year: p.start }] }));
-      GOAL = remote.goal; settings.think = remote.think; window.Music.mode = remote.mode;
+      GOAL = remote.goal; settings.think = remote.think;
+      window.Music.mode = remote.mode === 'youtube' && window.Music.youtubeEnabled ? 'youtube' : 'apple';
       renderSource();
     } else {
       if (online) players = players.filter((p) => !ON.isGone(p.peer)); // Online: wer gegangen ist, spielt die neue Runde nicht mit
@@ -1164,6 +1165,8 @@
   window.I18n.apply();
   setPhase('ready');
   applySettings();
+  // Nur Apple als Musikquelle? Dann gibt es keine Auswahl "Musik über" mehr.
+  document.body.classList.toggle('no-yt', !window.Music.youtubeEnabled);
   renderAppleBtn();
   renderSource();
   onlineTexts();

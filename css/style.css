@@ -584,3 +584,5 @@ body.online-host #playerList, body.online-host #btnAddPlayer { display: none; }
 #screenGame.spectator .deck { cursor: default; }
 #btnTapSound[hidden] { display: none; }
 body.online-client #btnReshuffle { display: none; }
+/* Nur Apple als Musikquelle (config.js: youtube: false) */
+body.no-yt .source-pick, body.no-yt #ytApple, body.no-yt #ytMiddle { display: none !important; }
