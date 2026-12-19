@@ -1,9 +1,8 @@
 // Disco-Effekte hinter dem Spiel, gesteuert von der Musik:
 //  - Scheinwerfer schwenken von oben (Helligkeit = Mitten, Breite = Bass, Farbwechsel auf jedem Schlag)
 //  - Discokugel-Lichtpunkte wandern über den Bildschirm (Funkeln = Höhen, Tempo = Lautstärke)
-//  - Laser-Fächer aus den unteren Ecken blitzen auf den Hi-Hats auf
-//  - kurze helle Blitze auf besonders starken Bass-Schlägen (max. ~2 pro Sekunde)
-// Nur während ein Lied läuft. Bei "Weniger Animationen" komplett aus.
+//  - Laser-Fächer aus den unteren Ecken glimmen mit den Höhen (nur Stufe "Party")
+// Keine Blitze. Nur während ein Lied läuft, Stärke je nach Animationsstufe. Bei "Weniger Animationen" komplett aus.
 (function () {
   const Fx = window.Fx, S = Fx.state;
   const COLORS = window.RUSHIT_COLORS, KEYS = window.RUSHIT_COLOR_KEYS;
@@ -13,34 +12,32 @@
 
   const cv = document.getElementById('disco');
   const ctx = cv.getContext('2d');
-  const strobe = document.getElementById('strobe');
   const RES = 0.5; // halbe Auflösung reicht für weiches Licht und spart Leistung
   function size() { cv.width = Math.ceil(innerWidth * RES); cv.height = Math.ceil(innerHeight * RES); }
   addEventListener('resize', size); size();
 
-  let amount = 0, t = 0, lastBeats = 0, dir = 1, colorShift = 0, strobeVal = 0, lastStrobe = 0;
+  let amount = 0, t = 0, lastBeats = 0, dir = 1, colorShift = 0, laser = 0, skip = 0;
   const beams = [0.08, 0.36, 0.64, 0.92].map((x, i) => ({ x, ph: i * 1.7, speed: 0.6 + i * 0.15, ci: i * 3 }));
   const spots = Array.from({ length: 70 }, () => ({ th: Math.random() * Math.PI * 2, ph: (Math.random() - 0.5) * 2.4, s: 0.6 + Math.random() * 0.9, tint: Math.floor(Math.random() * COLS.length) }));
   let ballRot = 0;
 
   Fx.onFrame((dt, now) => {
     if (S.frozen) return; // Pause: Lichter bleiben stehen
-    const want = !S.reduced && S.mode === 'party' && Fx.Beat.playing ? 1 : 0;
+    const want = !S.reduced && S.mode === 'party' && Fx.Beat.playing ? S.fx.disco : 0;
     amount += (want - amount) * Math.min(1, dt * (want ? 2.5 : 4));
     if (amount < 0.01) {
       if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, cv.width, cv.height); cv.dataset.clear = '1'; }
-      strobe.style.opacity = '0';
       return;
     }
     cv.dataset.clear = '0';
+    if (Fx.quality() < 0.5 && (skip ^= 1)) return; // schwache Geräte: jedes zweite Bild reicht
     t += dt;
 
     // Auf jeden neuen Schlag reagieren
     if (S.beats !== lastBeats) {
-      const n = S.beats - lastBeats; lastBeats = S.beats;
-      colorShift += n;
+      lastBeats = S.beats;
+      if (S.beats % 4 === 0) colorShift += 1; // ruhiger Farbwechsel: einmal pro Takt
       if (S.beats % 8 === 0) dir *= -1; // alle 8 Schläge Schwenkrichtung wechseln
-      if (S.bass > 0.8 && S.level > 0.55 && now - lastStrobe > 450) { strobeVal = 0.14; lastStrobe = now; }
     }
 
     const w = cv.width, h = cv.height;
@@ -75,7 +72,8 @@
     ballRot += dt * (0.25 + S.level * 0.55) * dir;
     const cx = w / 2, cy = h * 0.45;
     const twinkle = 0.25 + S.high * 0.6 + S.hat * 0.3;
-    spots.forEach((p) => {
+    spots.forEach((p, i) => {
+      if (i > spots.length * Fx.quality()) return;
       const a = p.th + ballRot;
       const front = Math.sin(a);
       if (front <= 0) return;
@@ -87,8 +85,9 @@
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
     });
 
-    // --- Laser aus den unteren Ecken (auf den Hi-Hats) ---
-    const laserA = amount * S.hat * (0.25 + S.high * 0.6);
+    // --- Laser aus den unteren Ecken ---
+    laser += ((S.fx.lasers ? S.high * 0.35 + S.hat * 0.15 : 0) - laser) * Math.min(1, dt * 6); // weich statt blitzend
+    const laserA = amount * laser;
     if (laserA > 0.02) {
       const lc = LASER[colorShift % LASER.length];
       ctx.strokeStyle = `rgba(${lc[0]},${lc[1]},${lc[2]},${laserA})`;
@@ -104,8 +103,5 @@
       });
     }
 
-    // --- Blitz ---
-    strobeVal *= 0.78;
-    strobe.style.opacity = (strobeVal * amount).toFixed(3);
   });
 })();

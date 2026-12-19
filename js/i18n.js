@@ -27,6 +27,10 @@ window.I18n = (function () {
     musicVia: ['Musik über', 'Music via', 'Музыка через', 'Музика через', 'Musica tramite', 'Música por', '音乐来源', '再生元', 'Müzik kaynağı', 'Musique via'],
     settings: ['Einstellungen', 'Settings', 'Настройки', 'Налаштування', 'Impostazioni', 'Ajustes', '设置', '設定', 'Ayarlar', 'Réglages'],
     reduced: ['Weniger Animationen', 'Fewer animations', 'Меньше анимаций', 'Менше анімацій', 'Meno animazioni', 'Menos animaciones', '减少动画', 'アニメーションを減らす', 'Daha az animasyon', 'Moins d’animations'],
+    fxLevel: ['Animationsstufe', 'Animation level', 'Уровень анимации', 'Рівень анімації', 'Livello di animazione', 'Nivel de animación', '动画强度', 'アニメーションの強さ', 'Animasyon düzeyi', 'Niveau d’animation'],
+    fxSoft: ['Dezent', 'Subtle', 'Мягко', 'М’яко', 'Discreto', 'Sutil', '柔和', 'ひかえめ', 'Sade', 'Discret'],
+    fxNormal: ['Normal', 'Normal', 'Обычно', 'Звичайно', 'Normale', 'Normal', '标准', '標準', 'Normal', 'Normal'],
+    fxParty: ['Party', 'Party', 'Вечеринка', 'Вечірка', 'Festa', 'Fiesta', '派对', 'パーティー', 'Parti', 'Fête'],
     sound: ['Button-Töne', 'Button sounds', 'Звуки кнопок', 'Звуки кнопок', 'Suoni dei pulsanti', 'Sonidos de botones', '按键音', 'ボタン音', 'Düğme sesleri', 'Sons des boutons'],
     language: ['Sprache', 'Language', 'Язык', 'Мова', 'Lingua', 'Idioma', '语言', '言語', 'Dil', 'Langue'],
     done: ['Fertig', 'Done', 'Готово', 'Готово', 'Fatto', 'Listo', '完成', '完了', 'Tamam', 'Terminé'],
@@ -207,7 +211,7 @@ window.I18n = (function () {
     ['#howTitle', 'howTitle'], ['#how1', 'how1'], ['#how2', 'how2'], ['#how3', 'how3'], ['#how4', 'how4'], ['#how5', 'how5', '', 'html'], ['#btnHow', 'howTitle', '', 'aria'],
     ['#confirmModal p', 'quitQ'], ['#confirmModal small', 'quitInfo'], ['#btnQuitYes', 'quitYes'], ['#btnQuitNo', 'quitNo'],
     ['#ytModal h3', 'warn'], ['#ytModal small', 'ytWarn', '', 'html'], ['#btnYtOk', 'ytOk'], ['#btnYtCancel', 'ytCancel'],
-    ['#settingsModal h3', 'settings'], ['#lblReduced', 'reduced'], ['#lblSound', 'sound'], ['#lblLang', 'language'], ['#btnSettingsClose', 'done'],
+    ['#settingsModal h3', 'settings'], ['#lblReduced', 'reduced'], ['#lblSound', 'sound'], ['#lblFx', 'fxLevel'], ['#fxOptions [data-v="soft"]', 'fxSoft'], ['#fxOptions [data-v="normal"]', 'fxNormal'], ['#fxOptions [data-v="party"]', 'fxParty'], ['#lblLang', 'language'], ['#btnSettingsClose', 'done'],
     ['#btnPlayersBack', 'back', '', 'aria'], ['#btnHome', 'home', '', 'aria'], ['#btnSettings2', 'settings', '', 'aria']
   ];
 

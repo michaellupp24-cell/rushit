@@ -71,7 +71,6 @@ window.Decks = (function () {
   }
   $('btnDecks').addEventListener('click', () => {
     renderManage(); manage.hidden = false;
-    if (window.gsap) window.gsap.fromTo(manage.firstElementChild, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2)' });
   });
   $('btnDecksClose').addEventListener('click', () => { manage.hidden = true; });
   manage.addEventListener('click', (e) => { if (e.target === manage) manage.hidden = true; });
@@ -126,7 +125,6 @@ window.Decks = (function () {
     $('deckChips').innerHTML = [0, ...decs].map((v) => `<button data-dec="${v}">${v ? v + '–' + String(v + 9).slice(2) : T('deckAllChip')}</button>`).join('');
     modal.hidden = false;
     renderCards();
-    if (window.gsap) window.gsap.fromTo(modal.firstElementChild, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' });
   }
   const visible = () => {
     const q = query.trim().toLowerCase().replace(/ё/g, 'е');
