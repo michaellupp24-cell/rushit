@@ -1006,7 +1006,7 @@
     stopAudio();
     setPhase('ready');
     $('endTitle').innerHTML = `Стоп!<br><small>${T('deckEmpty')}</small>`;
-    $('endText').textContent = T('allDone', { n: deck.length });
+    $('endText').textContent = T('allDone');
     $('trophy').hidden = true;
     renderRanking();
     gsap.from('#ranking li', { x: -40, opacity: 0, stagger: 0.1, duration: D(0.45), delay: D(0.5), ease: 'back.out(2)' });

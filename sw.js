@@ -1,6 +1,6 @@
 // RUSHIT Service Worker: speichert nur die App selbst (für schnelles Starten).
 // Musik/Hörproben von Apple werden NIE gespeichert, sondern immer live gestreamt.
-const CACHE = 'rushit-v53';
+const CACHE = 'rushit-v54';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/songs.js', 'js/i18n.js', 'js/colors.js', 'js/chochloma.js', 'js/music.js', 'js/config.js', 'js/fx.js', 'js/disco.js', 'js/motion.js', 'js/years.js', 'js/store.js', 'js/decks.js', 'js/online.js', 'js/app.js', 'js/plop.js',
   'designs/polar-wall.webp', 'designs/polar-back.webp',
   'logo.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];

@@ -5120,5 +5120,905 @@ window.RUSHIT_SONGS = [
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/c7/4d/11c74ddc-e0a6-3ee6-32eb-be0166fabb43/mzaf_15423775065302206037.plus.aac.p.m4a",
   "appleUrl": "https://music.apple.com/de/album/%D1%80%D0%B0%D0%B7%D0%BB%D1%8E%D0%B1%D0%B8%D0%BB%D0%B0/1130493269?i=1130494606",
   "yt": "o9EzY0clOkU"
+ },
+ {
+  "title": "Пусть всегда будет солнце",
+  "artist": "Тамара Миансарова",
+  "year": 1963,
+  "color": "braun",
+  "appleId": "1073916988",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ce/50/56/ce505607-43e2-097e-cc47-e81da9aa900b/mzaf_4261763050283059903.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D1%83%D1%81%D1%82%D1%8C-%D0%B2%D1%81%D0%B5%D0%B3%D0%B4%D0%B0-%D0%B1%D1%83%D0%B4%D0%B5%D1%82-%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5/1073916983?i=1073916988"
+ },
+ {
+  "title": "Огромное небо",
+  "artist": "Эдита Пьеха",
+  "year": 1968,
+  "color": "gelb",
+  "appleId": "1095325587",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/30/76/9f/30769f89-4ca1-51f8-fd49-7da0f63a3e4a/mzaf_16780768165829151349.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D0%B3%D1%80%D0%BE%D0%BC%D0%BD%D0%BE%D0%B5-%D0%BD%D0%B5%D0%B1%D0%BE/1095325405?i=1095325587"
+ },
+ {
+  "title": "Вершина",
+  "artist": "Владимир Высоцкий",
+  "year": 1966,
+  "color": "gold",
+  "appleId": "1743431305",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/40/25/f240257d-aef0-2232-6b75-4d9ac973e19c/mzaf_17188538183430703602.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B0/1743431070?i=1743431305"
+ },
+ {
+  "title": "Охота на волков",
+  "artist": "Владимир Высоцкий",
+  "year": 1968,
+  "color": "gruen",
+  "appleId": "1224762539",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/92/3a/61/923a61f5-3ffc-7a56-a2d1-7cce48409899/mzaf_11832021326540029918.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D1%85%D0%BE%D1%82%D0%B0-%D0%BD%D0%B0-%D0%B2%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2/1224761943?i=1224762539"
+ },
+ {
+  "title": "Диалог у телевизора",
+  "artist": "Владимир Высоцкий",
+  "year": 1973,
+  "color": "lachs",
+  "appleId": "1743494459",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/f8/fe/4bf8fee6-133d-d2e7-a969-f97e6cdf612f/mzaf_17310027156124712210.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B4%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3-%D1%83-%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B8%D0%B7%D0%BE%D1%80%D0%B0/1743494322?i=1743494459"
+ },
+ {
+  "title": "Журавли",
+  "artist": "Марк Бернес",
+  "year": 1969,
+  "color": "lila",
+  "appleId": "1536154879",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/b3/51/a4b351e3-06bc-c0ce-983c-42c88e59cf02/mzaf_6146124385994476944.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B8/1536154663?i=1536154879"
+ },
+ {
+  "title": "Трус не играет в хоккей",
+  "artist": "Вадим Мулерман",
+  "year": 1968,
+  "color": "rosa",
+  "appleId": "1697282444",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/1b/d8/3a/1bd83a0b-2e98-46ac-e5f3-4795b067010b/mzaf_10381040831737802722.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%82%D1%80%D1%83%D1%81-%D0%BD%D0%B5-%D0%B8%D0%B3%D1%80%D0%B0%D0%B5%D1%82-%D0%B2-%D1%85%D0%BE%D0%BA%D0%BA%D0%B5%D0%B9/1697282443?i=1697282444"
+ },
+ {
+  "title": "Нам нужна одна победа",
+  "artist": "Нина Ургант",
+  "year": 1971,
+  "color": "rot",
+  "appleId": "1536154871",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/2e/1e/032e1ebb-f785-e56e-f55b-8523c8daba4f/mzaf_10550984733554223999.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B0%D0%BC-%D0%BD%D1%83%D0%B6%D0%BD%D0%B0-%D0%BE%D0%B4%D0%BD%D0%B0-%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D0%B0/1536154663?i=1536154871"
+ },
+ {
+  "title": "Звёздочка моя ясная",
+  "artist": "Цветы",
+  "year": 1973,
+  "color": "tuerkis",
+  "appleId": "1868990901",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/01/a9/6501a928-777a-ae96-ae8a-f5290708a158/mzaf_16801117317736061064.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D0%BE%D1%87%D0%BA%D0%B0-%D0%BC%D0%BE%D1%8F-%D1%8F%D1%81%D0%BD%D0%B0%D1%8F/1868990814?i=1868990901"
+ },
+ {
+  "title": "Есть глаза у цветов",
+  "artist": "Цветы",
+  "year": 1974,
+  "color": "blau",
+  "appleId": "1577966990",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/e6/6c/f5e66ccd-5298-1513-ec99-cbd897af26fe/mzaf_10187682515029215961.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B5%D1%81%D1%82%D1%8C-%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0-%D1%83-%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2/1577966984?i=1577966990"
+ },
+ {
+  "title": "Мы желаем счастья вам",
+  "artist": "Цветы",
+  "year": 1983,
+  "color": "braun",
+  "appleId": "1520009711",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/16/44/1f1644d6-de42-3ae3-977d-0a3274c8f2f6/mzaf_7265267437170607129.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D1%8B-%D0%B6%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC-%D1%81%D1%87%D0%B0%D1%81%D1%82%D1%8C%D1%8F-%D0%B2%D0%B0%D0%BC/1520009552?i=1520009711"
+ },
+ {
+  "title": "День Победы",
+  "artist": "Лев Лещенко",
+  "year": 1975,
+  "color": "gelb",
+  "appleId": "1785868016",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/90/61/1990618e-9bb8-8417-c627-ffcf3cddfad3/mzaf_12656954187840658118.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B4%D0%B5%D0%BD%D1%8C-%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B/1785867577?i=1785868016"
+ },
+ {
+  "title": "Притяжение Земли",
+  "artist": "Лев Лещенко",
+  "year": 1979,
+  "color": "gold",
+  "appleId": "1785867398",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/27/a2/9f27a2ee-51d2-c1ef-5041-369abfc79162/mzaf_12733156682356938531.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D1%80%D0%B8%D1%82%D1%8F%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B5%D0%BC%D0%BB%D0%B8/1785866933?i=1785867398"
+ },
+ {
+  "title": "Мне нравится",
+  "artist": "Алла Пугачёва",
+  "year": 1975,
+  "color": "gruen",
+  "appleId": "1791004610",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/f6/fd/bef6fdc5-c8fd-6a60-d37c-2fe9c6811b87/mzaf_13894740475697221489.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%BD%D0%B5-%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%81%D1%8F-%D0%B8%D0%B7-%D0%BA-%D1%84-%D0%B8%D1%80%D0%BE%D0%BD%D0%B8%D1%8F-%D1%81%D1%83%D0%B4%D1%8C%D0%B1%D1%8B-%D0%B8%D0%BB%D0%B8-%D1%81-%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D0%BC-%D0%BF%D0%B0%D1%80%D0%BE%D0%BC/1791004488?i=1791004610"
+ },
+ {
+  "title": "Женщина, которая поёт",
+  "artist": "Алла Пугачёва",
+  "year": 1977,
+  "color": "lachs",
+  "appleId": "1140424711",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/76/c5/2c76c516-655d-d42d-319d-50affe98ebd7/mzaf_7404381010594148595.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D0%B0-%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%B0%D1%8F-%D0%BF%D0%BE%D1%91%D1%82/1140424500?i=1140424711"
+ },
+ {
+  "title": "Звёздное лето",
+  "artist": "Алла Пугачёва",
+  "year": 1979,
+  "color": "lila",
+  "appleId": "1141845486",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/23/2c/b5232cb6-a14e-c5ea-e6ff-5d9c8ef887fa/mzaf_7163277888554238190.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D0%BD%D0%BE%D0%B5-%D0%BB%D0%B5%D1%82%D0%BE/1141845470?i=1141845486"
+ },
+ {
+  "title": "Маэстро",
+  "artist": "Алла Пугачёва",
+  "year": 1981,
+  "color": "rosa",
+  "appleId": "1646967037",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/ef/08/daef087f-5cfd-35ee-bcf7-f4a02a506ec3/mzaf_3445074477604445235.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%B0%D1%8D%D1%81%D1%82%D1%80%D0%BE/1646966857?i=1646967037"
+ },
+ {
+  "title": "Паромщик",
+  "artist": "Алла Пугачёва",
+  "year": 1985,
+  "color": "rot",
+  "appleId": "1141801469",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/b5/b0/e5b5b065-26c2-b10e-9a23-5d0c545823e9/mzaf_5981035767677840508.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%B0%D1%80%D0%BE%D0%BC%D1%89%D0%B8%D0%BA/1141801301?i=1141801469"
+ },
+ {
+  "title": "Надо же",
+  "artist": "Алла Пугачёва",
+  "year": 1986,
+  "color": "tuerkis",
+  "appleId": "1141798647",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/02/95/06/029506c9-2218-cc19-7815-945e98587bbe/mzaf_1793833055960865827.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B0%D0%B4%D0%BE-%D0%B6%D0%B5/1141798476?i=1141798647"
+ },
+ {
+  "title": "Мадам Брошкина",
+  "artist": "Алла Пугачёва",
+  "year": 2000,
+  "color": "blau",
+  "appleId": "1083896313",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/9b/b5/8c9bb519-4e4a-a625-1700-7c0be436cc02/mzaf_13734444991264723544.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%B0%D0%B4%D0%B0%D0%BC-%D0%B1%D1%80%D0%BE%D1%88%D0%BA%D0%B8%D0%BD%D0%B0/1083896308?i=1083896313"
+ },
+ {
+  "title": "Водограй",
+  "artist": "София Ротару",
+  "year": 1971,
+  "color": "braun",
+  "appleId": "6823688380",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/9c/2e/ee9c2e52-5cd0-3cf4-e9e9-bb8ba9c3ebed/mzaf_17614502520818928232.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%BE%D0%B4%D0%BE%D0%B3%D1%80%D0%B0%D0%B9/6823688372?i=6823688380"
+ },
+ {
+  "title": "Белеет мой парус",
+  "artist": "Андрей Миронов",
+  "year": 1976,
+  "color": "gelb",
+  "appleId": "1735554684",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/39/ab/43/39ab4318-c758-0411-b452-19d384c91f6d/mzaf_4766654566991965971.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B1%D0%B5%D0%BB%D0%B5%D0%B5%D1%82-%D0%BC%D0%BE%D0%B9-%D0%BF%D0%B0%D1%80%D1%83%D1%81-%D0%B8%D0%B7-%D0%BA-%D1%84-12-%D1%81%D1%82%D1%83%D0%BB%D1%8C%D0%B5%D0%B2/1735552464?i=1735554684"
+ },
+ {
+  "title": "Песенка мамонтёнка",
+  "artist": "Клара Румянова",
+  "year": 1981,
+  "color": "gold",
+  "appleId": "1525562995",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/83/93/98/83939861-2004-9a47-9bb8-ee9b770f9e08/mzaf_6153405223818285639.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%B5%D1%81%D0%B5%D0%BD%D0%BA%D0%B0-%D0%BC%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D1%91%D0%BD%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%BC-%D1%84-%D0%BC%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D1%91%D0%BD%D0%BE%D0%BA/1525562992?i=1525562995"
+ },
+ {
+  "title": "Облака",
+  "artist": "Клара Румянова",
+  "year": 1974,
+  "color": "gruen",
+  "appleId": "1508988525",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/34/f6/4c34f6ab-0f80-e6bf-a7bd-e8708ca778e1/mzaf_8608309943088454501.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%BC-%D1%84-%D1%82%D1%80%D1%8F%D0%BC-%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5/1508988334?i=1508988525"
+ },
+ {
+  "title": "Городские цветы",
+  "artist": "Михаил Боярский",
+  "year": 1981,
+  "color": "lachs",
+  "appleId": "1888083720",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/98/92/8298921c-1bf0-399f-3a57-b807f64315fc/mzaf_7836562201713653862.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B5-%D1%86%D0%B2%D0%B5%D1%82%D1%8B/1888083717?i=1888083720"
+ },
+ {
+  "title": "Ещё не вечер",
+  "artist": "Лайма Вайкуле",
+  "year": 1986,
+  "color": "lila",
+  "appleId": "650227497",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e2/fe/a4e2fe57-a489-694b-394b-486dd242605d/mzaf_14838850699597845058.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B5%D1%89%D1%91-%D0%BD%D0%B5-%D0%B2%D0%B5%D1%87%D0%B5%D1%80/650227495?i=650227497"
+ },
+ {
+  "title": "Замыкая круг",
+  "artist": "Крис Кельми",
+  "year": 1987,
+  "color": "rosa",
+  "appleId": "1105479404",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/73/59/fa73595a-08ca-641a-f574-c3887727c6f6/mzaf_3348429162390277503.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B7%D0%B0%D0%BC%D1%8B%D0%BA%D0%B0%D1%8F-%D0%BA%D1%80%D1%83%D0%B3/1105479313?i=1105479404"
+ },
+ {
+  "title": "Мадонна",
+  "artist": "Александр Серов",
+  "year": 1987,
+  "color": "rot",
+  "appleId": "311569403",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/d6/14/89d61479-4244-74d5-3782-25122ca87d59/mzaf_5783229258282292915.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%B0%D0%B4%D0%BE%D0%BD%D0%BD%D0%B0/311569322?i=311569403"
+ },
+ {
+  "title": "Мы вместе",
+  "artist": "Алиса",
+  "year": 1985,
+  "color": "tuerkis",
+  "appleId": "1616674065",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/3c/fa/093cfa17-a7f6-86f1-2602-1095fd9c598f/mzaf_8429046634702133164.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D1%8B-%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B5/1616674064?i=1616674065"
+ },
+ {
+  "title": "Трасса Е-95",
+  "artist": "Алиса",
+  "year": 1997,
+  "color": "blau",
+  "appleId": "1616683769",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/52/3a/4a523a86-f831-071d-808b-9e646805c673/mzaf_6914204787436875097.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%82%D1%80%D0%B0%D1%81%D1%81%D0%B0-%D0%B5-95/1616683761?i=1616683769"
+ },
+ {
+  "title": "Рок-н-ролл мёртв",
+  "artist": "Аквариум",
+  "year": 1983,
+  "color": "braun",
+  "appleId": "1803373869",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/22/8d/bf228de1-d9ad-950e-74d2-cf1e2381a957/mzaf_9713564569520937966.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%80%D0%BE%D0%BA-%D0%BD-%D1%80%D0%BE%D0%BB%D0%BB-%D0%BC%D1%91%D1%80%D1%82%D0%B2/1803373861?i=1803373869"
+ },
+ {
+  "title": "Восьмиклассница",
+  "artist": "Кино",
+  "year": 1982,
+  "color": "gelb",
+  "appleId": "1374383317",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/7c/33/8c7c332a-844f-4670-9757-7202023720cc/mzaf_1449327761908121023.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%BE%D1%81%D1%8C%D0%BC%D0%B8%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D1%86%D0%B0/1374383220?i=1374383317"
+ },
+ {
+  "title": "Иероглиф",
+  "artist": "Пикник",
+  "year": 1986,
+  "color": "gold",
+  "appleId": "1794732294",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/d8/9b/34d89bad-0944-d17c-df16-c888fe32dab0/mzaf_11961128124662818126.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B8%D0%B5%D1%80%D0%BE%D0%B3%D0%BB%D0%B8%D1%84/1794732190?i=1794732294"
+ },
+ {
+  "title": "Герой асфальта",
+  "artist": "Ария",
+  "year": 1987,
+  "color": "gruen",
+  "appleId": "672086324",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/bb/d9/0abbd9a9-82fb-05a7-489e-815625338403/mzaf_3507687880352653759.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B3%D0%B5%D1%80%D0%BE%D0%B9-%D0%B0%D1%81%D1%84%D0%B0%D0%BB%D1%8C%D1%82%D0%B0/672086317?i=672086324"
+ },
+ {
+  "title": "Потерянный рай",
+  "artist": "Ария",
+  "year": 1998,
+  "color": "lachs",
+  "appleId": "1441666282",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/fb/ee/a2fbeefb-a3cc-51bf-5da3-65ab7e071769/mzaf_13097330193013371896.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9-%D1%80%D0%B0%D0%B9/1441666245?i=1441666282"
+ },
+ {
+  "title": "Мусорный ветер",
+  "artist": "Крематорий",
+  "year": 1988,
+  "color": "lila",
+  "appleId": "1871484320",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/d9/6a/61d96a56-70d5-2a9e-5542-693a47299ef9/mzaf_5463942957588472029.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D1%83%D1%81%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%B2%D0%B5%D1%82%D0%B5%D1%80/1871484306?i=1871484320"
+ },
+ {
+  "title": "Волшебный мир",
+  "artist": "Мираж",
+  "year": 1987,
+  "color": "rosa",
+  "appleId": "6835449437",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/ef/e0/6cefe00c-fdbc-40dd-d59c-cbf42f0a4f7a/mzaf_15643135740015099532.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%BE%D0%BB%D1%88%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9-%D0%BC%D0%B8%D1%80/6835449128?i=6835449437"
+ },
+ {
+  "title": "В последнюю осень",
+  "artist": "ДДТ",
+  "year": 1991,
+  "color": "rot",
+  "appleId": "1864203737",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/fb/55/a6fb553b-ec94-1726-753a-3fe0a83cff22/mzaf_11889444589435037234.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D1%8E%D1%8E-%D0%BE%D1%81%D0%B5%D0%BD%D1%8C-remastering-2025/1864203735?i=1864203737"
+ },
+ {
+  "title": "Это всё",
+  "artist": "ДДТ",
+  "year": 1994,
+  "color": "tuerkis",
+  "appleId": "1855537514",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/21/60/d82160d5-9063-6117-7198-971440597009/mzaf_16868898244271177378.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%8D%D1%82%D0%BE-%D0%B2%D1%81%D1%91-remastering-2025/1855537379?i=1855537514"
+ },
+ {
+  "title": "Дальнобойщик",
+  "artist": "Татьяна Овсиенко",
+  "year": 1993,
+  "color": "blau",
+  "appleId": "1440456904",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/25/f6/b925f67d-0d79-9037-7185-930629941f33/mzaf_167279358780528561.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B4%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B1%D0%BE%D0%B9%D1%89%D0%B8%D0%BA/1440456902?i=1440456904"
+ },
+ {
+  "title": "Женское счастье",
+  "artist": "Татьяна Овсиенко",
+  "year": 1995,
+  "color": "braun",
+  "appleId": "1440456903",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/4b/f9/424bf971-3cb7-6cea-0e04-4a26a60e42db/mzaf_8762317337016314126.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5-%D1%81%D1%87%D0%B0%D1%81%D1%82%D1%8C%D0%B5/1440456902?i=1440456903"
+ },
+ {
+  "title": "Хоп хей, лала лей",
+  "artist": "Леонид Агутин",
+  "year": 1994,
+  "color": "gelb",
+  "appleId": "595740225",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/a3/59/c8a3596c-9c76-47c8-312d-37081a537df0/mzaf_974229660525967628.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%85%D0%BE%D0%BF-%D1%85%D0%B5%D0%B9-%D0%BB%D0%B0%D0%BB%D0%B0-%D0%BB%D0%B5%D0%B9/595739775?i=595740225"
+ },
+ {
+  "title": "Оранжевое настроение",
+  "artist": "Чайф",
+  "year": 1994,
+  "color": "gold",
+  "appleId": "1680106040",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/67/6b/9a676b1d-ace7-c78b-4678-4211793ac4e1/mzaf_17107666935207706314.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D1%80%D0%B0%D0%BD%D0%B6%D0%B5%D0%B2%D0%BE%D0%B5-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5/1680105761?i=1680106040"
+ },
+ {
+  "title": "Сказочная тайга",
+  "artist": "Агата Кристи",
+  "year": 1995,
+  "color": "gruen",
+  "appleId": "1139746243",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/0a/05/700a055c-6f04-0d8f-0944-55f645b20ec7/mzaf_12524699089989475648.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%81%D0%BA%D0%B0%D0%B7%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D1%82%D0%B0%D0%B9%D0%B3%D0%B0/1139745875?i=1139746243"
+ },
+ {
+  "title": "Маленькая страна",
+  "artist": "Наташа Королёва",
+  "year": 1995,
+  "color": "lachs",
+  "appleId": "1494252077",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/73/45/837345e8-c77e-1620-7d93-ecf717480242/mzaf_7248084146595763133.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B0/1494251612?i=1494252077"
+ },
+ {
+  "title": "Зайка моя",
+  "artist": "Филипп Киркоров",
+  "year": 1995,
+  "color": "lila",
+  "appleId": "1612897402",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/59/95/2d599528-d0c5-3c3b-f9bf-87fd2213c1de/mzaf_8354121384562061288.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B7%D0%B0%D0%B9%D0%BA%D0%B0-%D0%BC%D0%BE%D1%8F/1612897093?i=1612897402"
+ },
+ {
+  "title": "Гранитный камушек",
+  "artist": "Божья коровка",
+  "year": 1995,
+  "color": "rosa",
+  "appleId": "1592062396",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/41/79/e24179e4-54ad-f93c-34bd-66554e56a7ff/mzaf_12548588112869247231.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%BD%D1%8B%D0%B9-%D0%BA%D0%B0%D0%BC%D1%83%D1%88%D0%B5%D0%BA/1592062394?i=1592062396"
+ },
+ {
+  "title": "Там, только там",
+  "artist": "Блестящие",
+  "year": 1996,
+  "color": "rot",
+  "appleId": "1187983574",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/26/ad/3e26adaa-ac96-b5d0-d436-e5a4b1f4040b/mzaf_17031437232325828210.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%82%D0%B0%D0%BC-%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE-%D1%82%D0%B0%D0%BC/1187983184?i=1187983574"
+ },
+ {
+  "title": "Кукла",
+  "artist": "Иванушки International",
+  "year": 1997,
+  "color": "tuerkis",
+  "appleId": "1604346940",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/aa/6b/09aa6b99-92ef-5938-a517-2a3503cf0306/mzaf_1750978868104772917.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BA%D1%83%D0%BA%D0%BB%D0%B0/1604346497?i=1604346940"
+ },
+ {
+  "title": "Однажды мир прогнётся под нас",
+  "artist": "Машина времени",
+  "year": 1997,
+  "color": "blau",
+  "appleId": "1006607505",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/b4/51/7fb45160-86ac-227b-3b72-741eaee8c1a5/mzaf_4495752396001009707.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D0%B4%D0%BD%D0%B0%D0%B6%D0%B4%D1%8B-%D0%BC%D0%B8%D1%80-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D1%91%D1%82%D1%81%D1%8F-%D0%BF%D0%BE%D0%B4-%D0%BD%D0%B0%D1%81/1006607504?i=1006607505"
+ },
+ {
+  "title": "Потому что нельзя быть на свете красивой такой",
+  "artist": "Белый орёл",
+  "year": 1998,
+  "color": "braun",
+  "appleId": "1348295162",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/7d/6b/f07d6b46-f582-363c-45e3-4d5d74506f53/mzaf_1789074374003187420.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%BE%D1%82%D0%BE%D0%BC%D1%83-%D1%87%D1%82%D0%BE-%D0%BD%D0%B5%D0%BB%D1%8C%D0%B7%D1%8F-%D0%B1%D1%8B%D1%82%D1%8C-%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE%D0%B9-%D1%82%D0%B0%D0%BA%D0%BE%D0%B9/1348295152?i=1348295162"
+ },
+ {
+  "title": "Как упоительны в России вечера",
+  "artist": "Белый орёл",
+  "year": 1998,
+  "color": "gelb",
+  "appleId": "1348295168",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/81/c9/e081c955-e528-e900-6a66-86ddec6dfdcb/mzaf_17011519281234756332.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BA%D0%B0%D0%BA-%D1%83%D0%BF%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B-%D0%B2-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8-%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B0/1348295152?i=1348295168"
+ },
+ {
+  "title": "Самба белого мотылька",
+  "artist": "Валерий Меладзе",
+  "year": 1998,
+  "color": "gold",
+  "appleId": "893652677",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/0f/e3/930fe35a-8d12-f4cd-0565-29b330979d6b/mzaf_3292510392064760424.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%81%D0%B0%D0%BC%D0%B1%D0%B0-%D0%B1%D0%B5%D0%BB%D0%BE%D0%B3%D0%BE-%D0%BC%D0%BE%D1%82%D1%8B%D0%BB%D1%8C%D0%BA%D0%B0/893652658?i=893652677"
+ },
+ {
+  "title": "Красиво",
+  "artist": "Валерий Меладзе",
+  "year": 1999,
+  "color": "gruen",
+  "appleId": "903368792",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/64/a9/d864a9c6-9cbb-6544-a710-3891e711393c/mzaf_15470212922782104619.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE/903368740?i=903368792"
+ },
+ {
+  "title": "Ариведерчи",
+  "artist": "Земфира",
+  "year": 1999,
+  "color": "lachs",
+  "appleId": "1589963473",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/80/d8/3880d896-2a2a-4101-68b2-fe988713f98f/mzaf_5047052885701715091.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B0%D1%80%D0%B8%D0%B2%D0%B5%D0%B4%D0%B5%D1%80%D1%87%D0%B8/1589963307?i=1589963473"
+ },
+ {
+  "title": "Ромашки",
+  "artist": "Земфира",
+  "year": 1999,
+  "color": "lila",
+  "appleId": "1589963312",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/82/ad/0882adb0-9bb7-b6e2-4e6f-d5d5df80e6b2/mzaf_13508411106159236086.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%80%D0%BE%D0%BC%D0%B0%D1%88%D0%BA%D0%B8/1589963307?i=1589963312"
+ },
+ {
+  "title": "Прогулка",
+  "artist": "Земфира",
+  "year": 2005,
+  "color": "rosa",
+  "appleId": "1589965211",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/7a/e1/cf7ae10e-915d-aa44-b770-b7abbcc4a2c0/mzaf_9407829783842664420.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0/1589964895?i=1589965211"
+ },
+ {
+  "title": "Не дано",
+  "artist": "Hi-Fi",
+  "year": 1999,
+  "color": "rot",
+  "appleId": "1083903004",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/3e/98/e43e9839-aecf-ca87-e119-abf2352d7add/mzaf_8364199182809573260.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B5-%D0%B4%D0%B0%D0%BD%D0%BE/1083902948?i=1083903004"
+ },
+ {
+  "title": "2000 лет",
+  "artist": "Демо",
+  "year": 1999,
+  "color": "tuerkis",
+  "appleId": "1887250794",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/d9/33/f3d9331e-af04-3936-5536-5e47ac4fa558/mzaf_3962092747064729092.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/2000-%D0%BB%D0%B5%D1%82/1887250174?i=1887250794"
+ },
+ {
+  "title": "Лучшая песня о любви",
+  "artist": "Високосный год",
+  "year": 2000,
+  "color": "blau",
+  "appleId": "1770791569",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/f3/8d/47f38d3c-77c4-2ddc-3f7e-2633d3236f9b/mzaf_13838735139459050397.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BB%D1%83%D1%87%D1%88%D0%B0%D1%8F-%D0%BF%D0%B5%D1%81%D0%BD%D1%8F-%D0%BE-%D0%BB%D1%8E%D0%B1%D0%B2%D0%B8/1770791388?i=1770791569"
+ },
+ {
+  "title": "Solo",
+  "artist": "Алсу",
+  "year": 2000,
+  "color": "braun",
+  "appleId": "1655971073",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/18/01/9d/18019d43-69bb-0646-3f34-a2f0402ae29b/mzaf_3943370350459135801.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/solo/1655971068?i=1655971073"
+ },
+ {
+  "title": "Серебро",
+  "artist": "Би-2",
+  "year": 2000,
+  "color": "gelb",
+  "appleId": "1458962152",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/5e/ee/be5eeed3-a31f-a7c2-448a-8ed4332ba374/mzaf_4900443305769555910.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%BE/1458962126?i=1458962152"
+ },
+ {
+  "title": "Мой рок-н-ролл",
+  "artist": "Би-2",
+  "year": 2001,
+  "color": "gold",
+  "appleId": "6848614692",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/77/f4/e777f410-36f5-e144-1a9c-e3d782805ccd/mzaf_10043677455998067757.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%BE%D0%B9-%D1%80%D0%BE%D0%BA-%D0%BD-%D1%80%D0%BE%D0%BB%D0%BB/6848614672?i=6848614692"
+ },
+ {
+  "title": "Волки",
+  "artist": "Би-2",
+  "year": 2001,
+  "color": "gruen",
+  "appleId": "6848614891",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f8/04/e7/f804e7d7-c75a-2812-a0de-680944abbf75/mzaf_9946792640401074971.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%BE%D0%BB%D0%BA%D0%B8/6848614672?i=6848614891"
+ },
+ {
+  "title": "Половинка",
+  "artist": "Танцы Минус",
+  "year": 2001,
+  "color": "lachs",
+  "appleId": "1142247345",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/6b/23/8e6b23e7-388a-0135-cc2e-959844d98ef7/mzaf_14993764412499488657.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BA%D0%B0/1142247169?i=1142247345"
+ },
+ {
+  "title": "Катастрофически",
+  "artist": "Ночные Снайперы",
+  "year": 2002,
+  "color": "lila",
+  "appleId": "1541587140",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/f7/77/69f777b1-dd4f-6ea7-0f12-7bd9318b370d/mzaf_2148629464874699531.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BA%D0%B0%D1%82%D0%B0%D1%81%D1%82%D1%80%D0%BE%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8/1541587134?i=1541587140"
+ },
+ {
+  "title": "Чёрно-белый цвет",
+  "artist": "Валерия",
+  "year": 2003,
+  "color": "rosa",
+  "appleId": "1005698094",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/6c/c9/536cc9c8-f02c-f730-e417-5b826e37cfc3/mzaf_10509096095969125439.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%87%D1%91%D1%80%D0%BD%D0%BE-%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9-%D1%86%D0%B2%D0%B5%D1%82/1005698088?i=1005698094"
+ },
+ {
+  "title": "Романс",
+  "artist": "Сплин",
+  "year": 2004,
+  "color": "rot",
+  "appleId": "1213504350",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/18/1b/55181b71-c19e-146f-d141-38ac9c0d6eab/mzaf_13865968627645556831.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%81/1213503512?i=1213504350"
+ },
+ {
+  "title": "Весна",
+  "artist": "Дельфин",
+  "year": 2004,
+  "color": "tuerkis",
+  "appleId": "1834367582",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/41/1e/46411e28-4351-7e4e-a899-78d1feeb5097/mzaf_18047866632291365013.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%B5%D1%81%D0%BD%D0%B0/1834367576?i=1834367582"
+ },
+ {
+  "title": "Напитки покрепче",
+  "artist": "Звери",
+  "year": 2004,
+  "color": "blau",
+  "appleId": "1723039877",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/b0/af/c9b0afa1-c14b-7f91-6820-b9a8437828a0/mzaf_13485417831447605896.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B0%D0%BF%D0%B8%D1%82%D0%BA%D0%B8-%D0%BF%D0%BE%D0%BA%D1%80%D0%B5%D0%BF%D1%87%D0%B5/1723039601?i=1723039877"
+ },
+ {
+  "title": "До скорой встречи",
+  "artist": "Звери",
+  "year": 2006,
+  "color": "braun",
+  "appleId": "1723039262",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/fd/02/3ffd024e-a722-8f3e-324c-10e29321d698/mzaf_1797336640730596980.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B4%D0%BE-%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D0%B9-%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8/1723039258?i=1723039262"
+ },
+ {
+  "title": "Ночной дозор",
+  "artist": "Uma2rman",
+  "year": 2004,
+  "color": "gelb",
+  "appleId": "1483044272",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/15/a0/6515a002-7d9c-df44-07e1-74bf621b125a/mzaf_9700641983183782871.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%BE%D1%87%D0%BD%D0%BE%D0%B9-%D0%B4%D0%BE%D0%B7%D0%BE%D1%80/1483044159?i=1483044272"
+ },
+ {
+  "title": "Швайне",
+  "artist": "Глюк'oZa",
+  "year": 2005,
+  "color": "gold",
+  "appleId": "6780814395",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/db/20/1fdb20b6-a2ec-498f-fd6b-a978c626f6ac/mzaf_13666457460125612415.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%88%D0%B2%D0%B0%D0%B9%D0%BD%D0%B5/6780814386?i=6780814395"
+ },
+ {
+  "title": "Вне зоны доступа",
+  "artist": "Город 312",
+  "year": 2006,
+  "color": "gruen",
+  "appleId": "1602693292",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/59/8b/ba598b13-c1a5-aea5-9c5b-7e176cb15be3/mzaf_16089632619378059865.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D0%BD%D0%B5-%D0%B7%D0%BE%D0%BD%D1%8B-%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0/1602692751?i=1602693292"
+ },
+ {
+  "title": "Она одна",
+  "artist": "Ранетки",
+  "year": 2006,
+  "color": "lachs",
+  "appleId": "1529856928",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/9d/f2/429df2eb-fe7a-9e70-86ed-6162b3bb8d71/mzaf_1385311249099570796.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BE%D0%BD%D0%B0-%D0%BE%D0%B4%D0%BD%D0%B0/1529856925?i=1529856928"
+ },
+ {
+  "title": "Были танцы",
+  "artist": "Бьянка",
+  "year": 2006,
+  "color": "lila",
+  "appleId": "1657190689",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/8f/6b/ce8f6b5e-7275-3552-2132-e3d7b752271b/mzaf_1794937802846483359.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B1%D1%8B%D0%BB%D0%B8-%D1%82%D0%B0%D0%BD%D1%86%D1%8B/1657189964?i=1657190689"
+ },
+ {
+  "title": "Мой рай",
+  "artist": "МакSим",
+  "year": 2007,
+  "color": "rosa",
+  "appleId": "583073554",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/e4/71/91e471be-d5f7-af6c-4e93-69876b4c2b59/mzaf_5212805838561695284.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%BE%D0%B9-%D1%80%D0%B0%D0%B9/583073482?i=583073554"
+ },
+ {
+  "title": "Я устал",
+  "artist": "Quest Pistols",
+  "year": 2007,
+  "color": "rot",
+  "appleId": "1580817868",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/b4/23/87b42340-fbe7-2ea1-ac5a-bb4fcc8d7f1b/mzaf_16578686648029648153.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%8F-%D1%83%D1%81%D1%82%D0%B0%D0%BB/1580817866?i=1580817868"
+ },
+ {
+  "title": "Выбирать чудо",
+  "artist": "Нюша",
+  "year": 2010,
+  "color": "tuerkis",
+  "appleId": "1080152206",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/10/1a/ba101a3f-84bf-7322-1224-f2c3a4f57116/mzaf_5457490560389144457.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D1%8B%D0%B1%D0%B8%D1%80%D0%B0%D1%82%D1%8C-%D1%87%D1%83%D0%B4%D0%BE/1080152204?i=1080152206"
+ },
+ {
+  "title": "На большом воздушном шаре",
+  "artist": "Ёлка",
+  "year": 2011,
+  "color": "blau",
+  "appleId": "1482620159",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/4f/b5/f84fb5bf-0bf9-e3f4-d548-e190a16d3581/mzaf_4884790738689239135.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B0-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%BC-%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%BE%D0%BC-%D1%88%D0%B0%D1%80%D0%B5/1482620038?i=1482620159"
+ },
+ {
+  "title": "Батареи",
+  "artist": "Нервы",
+  "year": 2012,
+  "color": "braun",
+  "appleId": "1671986116",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/4b/ce/cd4bced4-0f88-331e-09cd-585c7041e8cf/mzaf_10299206669336151240.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B1%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B8/1671985272?i=1671986116"
+ },
+ {
+  "title": "Это всё она",
+  "artist": "Сергей Лазарев",
+  "year": 2015,
+  "color": "gelb",
+  "appleId": "1652359124",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/0e/e0/af0ee066-ccf3-1383-872e-a708f042945f/mzaf_14975048165897540776.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%8D%D1%82%D0%BE-%D0%B2%D1%81%D1%91-%D0%BE%D0%BD%D0%B0/1652359118?i=1652359124"
+ },
+ {
+  "title": "You Are the Only One",
+  "artist": "Сергей Лазарев",
+  "year": 2016,
+  "color": "gold",
+  "appleId": "1653084073",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/41/b8/0741b88b-d75d-9bd3-fb14-1058d8949d5b/mzaf_6159014916801391929.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/you-are-the-only-one/1653083104?i=1653084073"
+ },
+ {
+  "title": "Невеста",
+  "artist": "Егор Крид",
+  "year": 2015,
+  "color": "gruen",
+  "appleId": "973437535",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/47/ef/a647efc8-1e2c-6135-3edf-03600eaf4f64/mzaf_1721041852215589713.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B5%D0%B2%D0%B5%D1%81%D1%82%D0%B0/973437517?i=973437535"
+ },
+ {
+  "title": "Сердцеедка",
+  "artist": "Егор Крид",
+  "year": 2019,
+  "color": "lachs",
+  "appleId": "1472773312",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cd/90/b1/cd90b165-152a-5098-0e2d-d08158430bdb/mzaf_14442385998910394486.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5%D0%B5%D0%B4%D0%BA%D0%B0/1472773311?i=1472773312"
+ },
+ {
+  "title": "Туманы",
+  "artist": "Макс Барских",
+  "year": 2016,
+  "color": "lila",
+  "appleId": "1158927962",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/94/ea/4594ea14-e10d-dbc3-d1fa-c6259a3b0d4d/mzaf_7892893090112880922.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%82%D1%83%D0%BC%D0%B0%D0%BD%D1%8B/1158927824?i=1158927962"
+ },
+ {
+  "title": "Навернопотомучто",
+  "artist": "Время и Стекло",
+  "year": 2016,
+  "color": "rosa",
+  "appleId": "1708649166",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/8d/fb/e48dfb56-9c26-d0e5-7b1a-2c983ba8b97f/mzaf_2754956410242984170.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B0%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D0%BE%D1%82%D0%BE%D0%BC%D1%83%D1%87%D1%82%D0%BE/1708649160?i=1708649166"
+ },
+ {
+  "title": "SuperSTAR",
+  "artist": "LOBODA",
+  "year": 2018,
+  "color": "rot",
+  "appleId": "1650765178",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/68/70/6f687091-e71b-4475-ed28-8ddd7ca64e26/mzaf_2969809759770847090.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/superstar/1650765166?i=1650765178"
+ },
+ {
+  "title": "Мокрые кроссы",
+  "artist": "Тима Белорусских",
+  "year": 2018,
+  "color": "tuerkis",
+  "appleId": "1705199805",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/ed/3f/5ded3f3c-454a-40c1-3225-aa987db4b612/mzaf_10190857128672446269.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%BE%D0%BA%D1%80%D1%8B%D0%B5-%D0%BA%D1%80%D0%BE%D1%81%D1%81%D1%8B/1705199804?i=1705199805"
+ },
+ {
+  "title": "Медуза",
+  "artist": "MATRANG",
+  "year": 2018,
+  "color": "blau",
+  "appleId": "1387485988",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/d8/21/55d821d8-837a-57fb-d347-423ee03e4838/mzaf_17713610438966942102.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%B5%D0%B4%D1%83%D0%B7%D0%B0/1387485895?i=1387485988"
+ },
+ {
+  "title": "Молния",
+  "artist": "Дима Билан",
+  "year": 2018,
+  "color": "braun",
+  "appleId": "1859965813",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/5c/51/fd5c516b-f10a-be35-83df-83abbd0b7630/mzaf_9416237244706041312.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BC%D0%BE%D0%BB%D0%BD%D0%B8%D1%8F/1859965409?i=1859965813"
+ },
+ {
+  "title": "Faradenza",
+  "artist": "Little Big",
+  "year": 2018,
+  "color": "gelb",
+  "appleId": "1455823953",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/1f/5e/e91f5e25-9d2c-329a-8b5c-1f0d6fd16b11/mzaf_10423923171229629700.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/faradenza/1455823853?i=1455823953"
+ },
+ {
+  "title": "Hypnodancer",
+  "artist": "Little Big",
+  "year": 2020,
+  "color": "gold",
+  "appleId": "1511177280",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/46/9f/a4469f88-2094-3615-2e38-904ae88e6998/mzaf_15542224980953527827.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hypnodancer/1511177266?i=1511177280"
+ },
+ {
+  "title": "Никаких больше вечеринок",
+  "artist": "Cream Soda",
+  "year": 2019,
+  "color": "gruen",
+  "appleId": "1469266647",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/61/e2/2161e23c-b136-df22-26ec-92355addf475/mzaf_1071648121050877150.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BD%D0%B8%D0%BA%D0%B0%D0%BA%D0%B8%D1%85-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%D0%BA/1469266547?i=1469266647"
+ },
+ {
+  "title": "Плачу на техно",
+  "artist": "Cream Soda & Хлеб",
+  "year": 2020,
+  "color": "lachs",
+  "appleId": "1505607242",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/61/0d/ba610dda-f394-d973-c972-60447d150107/mzaf_15018128991356231685.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%BB%D0%B0%D1%87%D1%83-%D0%BD%D0%B0-%D1%82%D0%B5%D1%85%D0%BD%D0%BE/1505607241?i=1505607242"
+ },
+ {
+  "title": "Cadillac",
+  "artist": "MORGENSHTERN & Элджей",
+  "year": 2020,
+  "color": "lila",
+  "appleId": "1571137944",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/28/db/fa28db8e-66e4-3da4-084e-76f0b8572c37/mzaf_11796287985077113508.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/cadillac/1571137660?i=1571137944"
+ },
+ {
+  "title": "Снова я напиваюсь",
+  "artist": "Slava Marlow",
+  "year": 2020,
+  "color": "rosa",
+  "appleId": "1570269157",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/cd/39/f3cd3975-7d8b-e63d-0ebb-cc30e4b53bd6/mzaf_6005894779277244616.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%81%D0%BD%D0%BE%D0%B2%D0%B0-%D1%8F-%D0%BD%D0%B0%D0%BF%D0%B8%D0%B2%D0%B0%D1%8E%D1%81%D1%8C/1570269003?i=1570269157"
+ },
+ {
+  "title": "Втюрилась",
+  "artist": "Дора",
+  "year": 2020,
+  "color": "rot",
+  "appleId": "1833560774",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/9d/07/809d0713-1e8b-5f6a-c13a-b0eddceea8ba/mzaf_3468707720809541455.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%B2%D1%82%D1%8E%D1%80%D0%B8%D0%BB%D0%B0%D1%81%D1%8C/1833560352?i=1833560774"
+ },
+ {
+  "title": "Феникс",
+  "artist": "ANNA ASTI",
+  "year": 2022,
+  "color": "tuerkis",
+  "appleId": "1626967342",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7f/86/a2/7f86a27a-a63d-483d-9a18-fa6786936ee6/mzaf_17492691353080385434.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D1%84%D0%B5%D0%BD%D0%B8%D0%BA%D1%81/1626967330?i=1626967342"
+ },
+ {
+  "title": "Плакал Голливуд",
+  "artist": "Люся Чеботина",
+  "year": 2022,
+  "color": "blau",
+  "appleId": "1638099249",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/b6/2c/4fb62c02-7610-8374-8637-80e569b09c77/mzaf_6601630315886654520.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/%D0%BF%D0%BB%D0%B0%D0%BA%D0%B0%D0%BB-%D0%B3%D0%BE%D0%BB%D0%BB%D0%B8%D0%B2%D1%83%D0%B4/1638099245?i=1638099249"
  }
 ];
