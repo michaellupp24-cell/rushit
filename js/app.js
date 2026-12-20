@@ -821,6 +821,9 @@
     const at = activeCard.getBoundingClientRect(), shift = wasAt[0] - $('activeWrap').getBoundingClientRect().top; // Zielplatz nach dem Gleiten
     const box = new DOMRect(at.left, at.top - shift, at.width, at.height), cx = box.left + box.width / 2, cy = box.top + box.height / 2;
     const light = () => { const a = gsap.getProperty(cardInner, 'rotationY'); Motion.cardLight(a, Math.max(0, Math.sin(a * Math.PI / 180))); };
+    // Jahreszahl zählt von heute herunter, bis sie beim richtigen Jahr stehen bleibt
+    const steps = Math.max(0, NOW - song.year), counter = { v: 0 };
+    let shown = NOW;
     revealTl = gsap.timeline();
     revealTl
       // 0–150 ms: Hintergrund dunkler, Karte zieht sich zusammen
@@ -835,7 +838,7 @@
         activeCard.style.setProperty('--light', col.light);
         activeCard.style.setProperty('--dark', col.dark);
         cardGlow.style.setProperty('--glow', col.glow);
-        title.textContent = song.title; artist.textContent = song.artist; yEl.textContent = song.year;
+        title.textContent = song.title; artist.textContent = song.artist; yEl.textContent = NOW;
       }, null, D(0.4))
       // 400–650 ms: weicher Lichtimpuls in der Kartenfarbe, der Hintergrund stimmt sich darauf ein
       .call(() => { Motion.pulse(col.glow, 0.5); window.Fx.wave(cx, cy, col.glow, 0.6, 0.9); window.Fx.setMode('calm', song.color); }, null, D(0.43))
@@ -843,18 +846,29 @@
       .to(activeCard, { scale: 1, y: 0, duration: D(0.3), ease: 'back.out(2.6)' }, D(0.65))
       .call(() => { Motion.ring(col.glow); window.Fx.edgeSparks(box, [...window.Fx.GOLD, col.glow], 34); if (navigator.vibrate) navigator.vibrate(25); }, null, D(0.7))
       .call(() => Motion.dim(0, 0.5), null, D(0.9))
-      // ab 900 ms: Titel, dann die Jahreszahl, dann der Interpret
+      // ab 900 ms: Titel und Interpret, dann fliegt das heutige Jahr in die Karte
       .fromTo(title, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: D(0.22), ease: 'power2.out' }, D(0.9))
-      .fromTo(yEl, { scale: 2.8, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: D(0.36), ease: 'back.out(2.6)' }, D(1))
-      .fromTo(artist, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: D(0.24), ease: 'power2.out' }, D(1.2))
-      .call(() => showResult(ok, song, p, slot), null, D(1.65)) // kurz Zeit, das Jahr zu lesen
+      .fromTo(artist, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: D(0.24), ease: 'power2.out' }, D(1))
+      .fromTo(yEl, { y: -240, scale: 3.2, rotation: -20, opacity: 0 }, { y: 0, scale: 1.15, rotation: 0, opacity: 1, duration: D(0.75), ease: 'back.out(1.6)' }, D(1))
+      // kurz stehen lassen, dann herunterzählen: erst schnell, zum Ziel hin immer langsamer
+      .to(counter, {
+        v: steps, duration: steps ? D(Math.min(3.2, 1.4 + steps * 0.04)) : 0.01, ease: 'power2.out',
+        onUpdate: () => {
+          const y = NOW - Math.round(counter.v);
+          if (y !== shown) { shown = y; yEl.textContent = y; gsap.fromTo(yEl, { y: -6 }, { y: 0, duration: 0.08 }); }
+        }
+      }, `>+${D(0.35)}`)
+      // Das richtige Jahr knallt in die Karte
+      .call(() => { yEl.textContent = song.year; Motion.ring(col.glow); })
+      .fromTo(yEl, { scale: 2.3 }, { scale: 1, duration: D(0.6), ease: 'elastic.out(1.1, 0.35)' })
+      .call(() => showResult(ok, song, p, slot), null, `>-${D(0.1)}`) // kurz Zeit, das Jahr zu lesen
       .call(() => {
         if (song.appleUrl) {
           appleLink.href = song.appleUrl; appleLink.style.pointerEvents = '';
           gsap.fromTo(appleLink, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: D(0.4) });
         }
         window.Decks.showVotes(song); // Premium: 👍/👎 – erst nach dem Aufdecken, damit nichts verraten wird
-      }, null, D(1.9));
+      }, null, `>+${D(0.25)}`);
   }
 
   // Richtig erraten: die Karte fliegt unten in die Leiste, das Video (bzw. die Musik) läuft weiter
